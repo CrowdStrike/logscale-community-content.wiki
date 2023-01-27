@@ -24,7 +24,7 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 4. Uncompress the package and delete the zip file, e.g. `unzip MyVendor--MyPackage--0.1.0.zip; rm -f MyVendor--MyPackage--0.1.0.zip`. 
 
-5. Delete the files `LICENSE`, `README.md`, and `manifest.yaml` that were just created. You'll add new ones in the next step. 
+5. Delete the files `LICENSE`, `README.md`, and `manifest.yaml` that were just created, i.e. `rm -f LICENSE README.md manifest.yaml`. You'll add new ones in the next step. 
 
 6. Save the files [`LICENSE`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/LICENSE), [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created. Right-click and "Save As" is the easiest method. 
 
