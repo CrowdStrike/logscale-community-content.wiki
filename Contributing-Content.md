@@ -1,14 +1,16 @@
-You'll need to [fork the logscale-community-content repo](https://github.com/CrowdStrike/logscale-community-content/fork) before proceeding with either of these sections. 
+:exclamation:You'll need to [fork the logscale-community-content repo](https://github.com/CrowdStrike/logscale-community-content/fork) before proceeding with either of these sections.:exclamation:
 
 # Submitting individual queries, dashboards, alerts, etc
 
 This is done via a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). The short version:
 
-1. Fork the `CrowdStrike/logscale-community-content` repository. 
+1. Create or export your dashboard, query, or alert. The name should reflect the purpose, e.g. `CVE-2011-0762.yaml`. 
 
-2. Make the changes to your forked repo, e.g. adding a query or dashboard.
+2. Add descriptive comments at the top of the file. Comments start with `//`, e.g. `// This is my comment`. 
 
-3. Submit a pull request with the proposed additions or changes. 
+2. Save the file into the [`Content`](https://github.com/CrowdStrike/logscale-community-content/Content) directory of your forked repo in the appropriate location, e.g. `CrowdStrike/FalconTelemetry/queries`. 
+
+3. All done! Submit the pull request. 
 
 # Creating and submitting packages via pull request
 
@@ -30,4 +32,4 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 8. Copy the whole directory and subdirectory you'd created over to your forked repo. It goes in the top-level `Packages` directory of the repo. For example, `cd ../.. ; cp -rf MyVendor/MyPackage CrowdStrike/logscale-community-content/Packages/` from the CLI.
 
-9. All done! Submit the pull request for approval.
+9. All done! Submit the pull request.
