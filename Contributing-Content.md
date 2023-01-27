@@ -22,14 +22,16 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 3. Save the exported package to the subdirectory you'd created above, e.g. `MyVendor/MyPackage`. 
 
-4. Delete the files `LICENSE`, `README.md`, and `manifest.yaml` in the subdirectory. You'll add new ones below. 
+4. Uncompress the package and delete the zip file, e.g. `unzip MyVendor--MyPackage--0.1.0.zip; rm -f MyVendor--MyPackage--0.1.0.zip`. 
 
-5. Save the files [`LICENSE`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/LICENSE), [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created. Right-click and "Save As" is the easiest method. 
+5. Delete the files `LICENSE`, `README.md`, and `manifest.yaml` that were just created. You'll add new ones in the next step. 
 
-6. Modify the `README.md` and `manifest.yaml` files as needed. Please be sure to use a text editor, e.g. vim, Visual Studio Code, etc. Office suite applications will likely break the text formatting. 
+6. Save the files [`LICENSE`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/LICENSE), [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/directory-restructure/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created. Right-click and "Save As" is the easiest method. 
+
+7. Modify the `README.md` and `manifest.yaml` files as needed. Please be sure to use a text editor, e.g. vim, Visual Studio Code, etc. Office suite applications will likely break the text formatting. 
  
-7. Run the command `bash ./package-export-build.sh` from the CLI. This will build the package. 
+8. Run the command `bash ./package-export-build.sh` from the CLI. This will build the package. 
 
-8. Copy the whole directory and subdirectory you'd created over to your forked repo. It goes in the top-level `Packages` directory of the repo. For example, `cd ../.. ; cp -rf MyVendor/MyPackage CrowdStrike/logscale-community-content/Packages/` from the CLI.
+9. Copy the whole directory and subdirectory you'd created over to your forked repo. It goes in the top-level `Packages` directory of the repo. For example, `cd ../.. ; cp -rf MyVendor/MyPackage CrowdStrike/logscale-community-content/Packages/` from the CLI.
 
-9. All done! Submit the pull request.
+10. All done! Submit the pull request.
