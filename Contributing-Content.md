@@ -38,4 +38,4 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 # The really, really simple method
 
-1. [Open an issue](https://github.com/CrowdStrike/logscale-community-content/issues/new) and let us know what you'd like us to add :).
+[Open an issue](https://github.com/CrowdStrike/logscale-community-content/issues/new) and let us know what you'd like us to add :). We're here to help. 
