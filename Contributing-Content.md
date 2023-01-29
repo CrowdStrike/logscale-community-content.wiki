@@ -12,11 +12,11 @@ This is done via a [pull request](https://docs.github.com/en/pull-requests/colla
 
 3. All done! Submit the pull request. 
 
-# Creating and submitting packages via pull request
+# Creating and submitting packages
 
 Packages are generally considered to be more "complete" in the sense that they generally includes multiple queries, dashboards, etc. The process of creating a package is fairly simple. You'll want to do this from a bash or zsh shell. 
 
-1. Create a directory on your local machine reflecting the name and product of the package. The first directory is the generally the company name, and the subdirectory is generally the product name, e.g. `MyVendor/MyPackage`.
+1. Go into the top-level `Packages` directory of the forked repo. Create a directory reflecting the *name* and *product* of the package you're creating. The first directory is the generally the company name, and the subdirectory is generally the product name, e.g. `MyVendor/MyPackage`. Just create a new package directory in the vendor directory if the vendor directory already exists. 
 
 2. Start by [exporting the package](https://library.humio.com/falcon-logscale/packages-create.html#packages-create-export) from LogScale or FLTR. This should generally be exported as an `Application`. Use whatever you'd like for the mandatory fields since we'll replace them later.
 
@@ -24,7 +24,7 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 4. Uncompress the package and delete the zip file, e.g. `unzip MyVendor--MyPackage--0.1.0.zip; rm -f MyVendor--MyPackage--0.1.0.zip`. 
 
-5. Delete the files `LICENSE`, `README.md`, and `manifest.yaml` that were just created, i.e. `rm -f LICENSE README.md manifest.yaml`. You'll add new ones in the next step. 
+5. Delete the files `README.md` and `manifest.yaml` that were just created, i.e. `rm -f README.md manifest.yaml`. You'll add new ones in the next step. 
 
 6. Save the files [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created. Right-click and "Save As" is the easiest method. 
 
@@ -35,3 +35,7 @@ Packages are generally considered to be more "complete" in the sense that they g
 9. Copy the whole directory and subdirectory you'd created over to your forked repo. It goes in the top-level `Packages` directory of the repo. For example, `cd ../.. ; cp -rf MyVendor/MyPackage CrowdStrike/logscale-community-content/Packages/` from the CLI.
 
 10. All done! Submit the pull request.
+
+# The really, really simple method
+
+1. [Open an issue](https://github.com/CrowdStrike/logscale-community-content/issues/new) and let us know what you'd like us to add :).
