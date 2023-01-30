@@ -26,15 +26,15 @@ Packages are generally considered to be more "complete" in the sense that they g
 
 5. Delete the files `README.md` and `manifest.yaml` that were just created, i.e. `rm -f README.md manifest.yaml`. You'll add new ones in the next step. 
 
-6. Save the files [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created. Right-click and "Save As" is the easiest method. 
+6. Save the files [`README.md`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/README.md), [`manifest.yaml`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/manifest.yaml), and [`package-export-build.sh`](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/Templates/PackageExport/package-export-build.sh) in the subdirectory you'd created, e.g. the `MyPackage` directory of `MyVendor/MyPackage`. Right-click and "Save As" is the easiest method. 
 
-7. Modify the `README.md` and `manifest.yaml` files as needed. Please be sure to use a text editor, e.g. vim, Visual Studio Code, etc. Office suite applications will likely break the text formatting. 
+7. Modify the `README.md` and `manifest.yaml` files as needed. Please be sure to use a code editor, e.g. vim, Visual Studio Code, etc. Office suite applications will likely break the text formatting. 
  
-8. Run the command `bash ./package-export-build.sh` from the CLI. This will build the package. 
+8. Run the command `bash ./package-export-build.sh` from the CLI. This will build the package. You'll end up with something like this:
 
-9. Copy the whole directory and subdirectory you'd created over to your forked repo. It goes in the top-level `Packages` directory of the repo. For example, `cd ../.. ; cp -rf MyVendor/MyPackage CrowdStrike/logscale-community-content/Packages/` from the CLI.
+![2023-01-29_21-54-03](https://user-images.githubusercontent.com/113125023/215377796-f33a74d1-95de-4bc6-876d-4ff359165b71.png)
 
-10. All done! Submit the pull request.
+9. All done! Submit the pull request.
 
 # The really, really simple method
 
