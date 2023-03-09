@@ -349,4 +349,32 @@ The `format()` line says "pad the first value until it's 18 characters wide". Yo
 
 <img width="919" alt="image-2023-01-17_16-47-53" src="https://user-images.githubusercontent.com/113125023/214351356-60a67ed6-d450-4cc3-be82-7219d7578ab6.png">
 
+## Split a single event into multiple events
+
+Let's say you have the following event:
+
+```
+45.513466,-122.75999,2023-01-31 23:59:45.559,"Golden-Crowned Sparrow,Pine Siskin"
+```
+
+You'd like to split this into two events, one for each bird. This can be done using a combination of `parseCsv`, `splitString`, and `split`. 
+
+```
+// First create the event for testing.
+createEvents("45.513466,-122.75999,2023-01-31 23:59:45.559,\"Golden-Crowned Sparrow,Pine Siskin\"")
+
+// Next parse it out as a CSV.
+| parseCsv(columns=[lat, long, date, strings])
+
+// Then split the string into two values in an array, e.g. messages[0] and messages[1].
+| splitString(field=strings, by=",", as=messages) 
+
+// Next split the whole thing based on that array.
+| split(messages)
+
+// Then drop the @rawstring since you no longer need it.
+drop(@rawstring)
+```
+
+:bird: :bird: 
 
