@@ -374,15 +374,3 @@ drop(@rawstring)
 ```
 :bird: :bird: 
 
-
-// First create the event for testing.
-createEvents("45.513466,-122.75999,2023-01-31 23:59:45.559,\"Golden-Crowned Sparrow,Pine Siskin\"")
-
-// Next parse it out as a CSV.
-
-
-// Next parse it out as a CSV.
-| parseCsv(columns=[lat, long, date, birdname])
-
-
-| drop(@rawstring)
