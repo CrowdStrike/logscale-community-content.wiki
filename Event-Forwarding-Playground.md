@@ -1,4 +1,6 @@
-The Event Forwarding Playground is a self-contained docker environment 
+The Event Forwarding Playground is a self-contained docker environment made available for the purposes of learning how to setup Event Forwarding in LogScale, analysing and testing the format of formatted events in the Kafka Topic and an environment to test Kafka Subscribers to collect the events from the topic.
+
+The following 2 diagrams provide details on what the Playground is and how to use it.
 
 
 ### Containers and their their interactions
