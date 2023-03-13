@@ -1,9 +1,23 @@
+The Event Forwarding Playground is a self-contained docker environment 
 
 
-## Start up the Cluster
-1. docker-compose up
+### Containers and their their interactions
+<img width="450" alt="EVENT FORWARDING SETUP - OVERVIEW" src="https://user-images.githubusercontent.com/92693754/224853624-c29f2410-4f49-4c1b-af10-8d7aa96e66ec.png">
 
-## Setup Steps
+* 
+
+
+### Detailed interaction and flow through the environment
+<img width="450" alt="EVENT FORWARDING SETUP - DETAILED" src="https://user-images.githubusercontent.com/92693754/224853548-f5e28a1c-4dca-469b-a663-a1e293cefc96.png">
+
+
+
+
+# Start up the Cluster
+1. 
+2. docker-compose up
+
+# Setup Steps
 1. INSTALL LICENSE FILE
 2. REPO 1 + INGEST TOKEN + JSON parser
 3. SEND LOGS
