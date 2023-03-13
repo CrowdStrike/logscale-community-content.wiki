@@ -1,5 +1,7 @@
 
 
+## Start up the Cluster
+1. docker-compose up
 
 ## Setup Steps
 1. INSTALL LICENSE FILE
