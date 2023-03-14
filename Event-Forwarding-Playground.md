@@ -62,9 +62,9 @@ The following 2 diagrams provide details on what the Playground is and how to us
 9. CONFIGURE KAFKA CONNECT
 
    curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
-   &nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk2",<br>
+   &nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk",<br>
    &nbsp;&nbsp;&nbsp;"config": {<br>
-   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk2",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"tasks.max": "3",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"topics": "eventForward2",<br>
