@@ -24,14 +24,14 @@ The following 2 diagrams provide details on what the Playground is and how to us
 2. REPO 1 + INGEST TOKEN + JSON parser
 3. SEND LOGS
 
-    curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
+    curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
     &nbsp;&nbsp;&nbsp;-X POST \
     &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer  <INGEST TOKEN 1>" \
     &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
 
-    curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
+    curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
     &nbsp;&nbsp;&nbsp;-X POST \
-    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer <INGEST TOKEN 1>" \
+    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer [INGEST TOKEN 1]" \
     &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
 
 4. EVENT FORWARDER
@@ -73,7 +73,7 @@ The following 2 diagrams provide details on what the Playground is and how to us
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ssl.validate.certs": "false",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.raw": "true",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ack.enabled": "false",<br>
-   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.token": "<INGEST TOKEN 2>",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.token": "[INGEST TOKEN 2]",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"value.converter": "org.apache.kafka.connect.json.JsonConverter",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter": "org.apache.kafka.connect.storage.StringConverter",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter.schemas.enable": "false",<br>
