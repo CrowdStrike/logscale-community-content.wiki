@@ -16,7 +16,7 @@ The following 2 diagrams provide details on what the Playground is and how to us
 
 
 # Start up the Cluster
-1. 
+1. Config-Samples/EventForwarding-Playground/docker-compose-splunk.yml
 2. docker-compose up
 
 # Setup Steps
