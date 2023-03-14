@@ -25,14 +25,14 @@ The following 2 diagrams provide details on what the Playground is and how to us
 3. SEND LOGS
 
     curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
-    -X POST \
-    -H "Authorization: Bearer  <INGEST TOKEN 1>" \
-    -d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
+    &nbsp;&nbsp;&nbsp;-X POST \
+    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer  <INGEST TOKEN 1>" \
+    &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
 
     curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
-    -X POST \
-    -H "Authorization: Bearer <INGEST TOKEN 1>" \
-    -d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
+    &nbsp;&nbsp;&nbsp;-X POST \
+    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer <INGEST TOKEN 1>" \
+    &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
 
 4. EVENT FORWARDER
 	bootstrap.servers=broker:29092
@@ -56,25 +56,25 @@ The following 2 diagrams provide details on what the Playground is and how to us
 
 9. CONFIGURE KAFKA CONNECT
 
-curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
-  "name": "kafka-connect-splunk2",<br>
-  "config": {<br>
-    "name": "kafka-connect-splunk2",<br>
-    "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",<br>
-    "tasks.max": "3",<br>
-    "topics": "eventForward2",<br>
-    "splunk.indexes": "main",<br>
-    "splunk.hec.uri": "http://humio:8080",<br>
-    "splunk.hec.ssl.validate.certs": "false",<br>
-    "splunk.hec.raw": "true",<br>
-    "splunk.hec.ack.enabled": "false",<br>
-    "splunk.hec.token": "<INGEST TOKEN 2>",<br>
-    "value.converter": "org.apache.kafka.connect.json.JsonConverter",<br>
-    "key.converter": "org.apache.kafka.connect.storage.StringConverter",<br>
-    "key.converter.schemas.enable": "false",<br>
-    "value.converter.schemas.enable": "false"<br>
-  }<br>
-}'<br>
+   curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
+   &nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk2",<br>
+   &nbsp;&nbsp;&nbsp;"config": {<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk2",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"tasks.max": "3",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"topics": "eventForward2",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.indexes": "main",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.uri": "http://humio:8080",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ssl.validate.certs": "false",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.raw": "true",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ack.enabled": "false",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.token": "<INGEST TOKEN 2>",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"value.converter": "org.apache.kafka.connect.json.JsonConverter",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter": "org.apache.kafka.connect.storage.StringConverter",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter.schemas.enable": "false",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"value.converter.schemas.enable": "false"<br>
+   &nbsp;&nbsp;&nbsp;}<br>
+   }'<br>
 
 
 
