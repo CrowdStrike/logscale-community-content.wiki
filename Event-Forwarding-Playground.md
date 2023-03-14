@@ -24,15 +24,15 @@ The following 2 diagrams provide details on what the Playground is and how to us
 2. REPO 1 + INGEST TOKEN + JSON parser
 3. SEND LOGS
 
-curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
-     -X POST \
-     -H "Authorization: Bearer  <INGEST TOKEN 1>" \
-     -d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
+    curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
+    -X POST \
+    -H "Authorization: Bearer  <INGEST TOKEN 1>" \
+    -d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
 
-curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
-     -X POST \
-     -H "Authorization: Bearer <INGEST TOKEN 1>" \
-     -d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
+    curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
+    -X POST \
+    -H "Authorization: Bearer <INGEST TOKEN 1>" \
+    -d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
 
 4. EVENT FORWARDER
 	bootstrap.servers=broker:29092
