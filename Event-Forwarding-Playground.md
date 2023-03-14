@@ -35,23 +35,28 @@ The following 2 diagrams provide details on what the Playground is and how to us
     &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
 
 4. EVENT FORWARDER
+
 	bootstrap.servers=broker:29092
 	batch.size=100
 
 	TOPIC: forwardedEvents
 
 5. CREATE FORWARDING RULE
+
 	type = forward
 
 
 6. DISPLAY TOPICS
+
 	docker exec -it broker bash
 	/bin/kafka-topics --bootstrap-server=localhost:9092 --list
 
 7. DISPLAY TOPiC MESSAGES
+
 	/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic eventForward2 --from-beginning
 
 8. CREATE NEW REPO RECEIVE FORWARDED LOGS
+
 	INGEST TOKEN: <INGEST TOKEN>
 
 9. CONFIGURE KAFKA CONNECT
