@@ -55,25 +55,26 @@ curl http://<LOGSCALE URL>:8080/api/v1/ingest/raw \
 	INGEST TOKEN: <INGEST TOKEN>
 
 9. CONFIGURE KAFKA CONNECT
-curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{
-  "name": "kafka-connect-splunk2",
-  "config": {
-    "name": "kafka-connect-splunk2",
-    "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",
-    "tasks.max": "3",
-    "topics": "eventForward2",
-    "splunk.indexes": "main",
-    "splunk.hec.uri": "http://humio:8080",
-    "splunk.hec.ssl.validate.certs": "false",
-    "splunk.hec.raw": "true",
-    "splunk.hec.ack.enabled": "false",
-    "splunk.hec.token": "<INGEST TOKEN 2>",
-    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
-    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
-    "key.converter.schemas.enable": "false",
-    "value.converter.schemas.enable": "false"
-  }
-}'
+
+curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
+  "name": "kafka-connect-splunk2",<br>
+  "config": {<br>
+    "name": "kafka-connect-splunk2",<br>
+    "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",<br>
+    "tasks.max": "3",<br>
+    "topics": "eventForward2",<br>
+    "splunk.indexes": "main",<br>
+    "splunk.hec.uri": "http://humio:8080",<br>
+    "splunk.hec.ssl.validate.certs": "false",<br>
+    "splunk.hec.raw": "true",<br>
+    "splunk.hec.ack.enabled": "false",<br>
+    "splunk.hec.token": "<INGEST TOKEN 2>",<br>
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",<br>
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",<br>
+    "key.converter.schemas.enable": "false",<br>
+    "value.converter.schemas.enable": "false"<br>
+  }<br>
+}'<br>
 
 
 
