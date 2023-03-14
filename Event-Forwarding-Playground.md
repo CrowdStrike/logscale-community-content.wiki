@@ -37,6 +37,7 @@ The following 2 diagrams provide details on what the Playground is and how to us
 4. EVENT FORWARDER
 
 	bootstrap.servers=broker:29092
+
 	batch.size=100
 
 	TOPIC: forwardedEvents
@@ -49,6 +50,7 @@ The following 2 diagrams provide details on what the Playground is and how to us
 6. DISPLAY TOPICS
 
 	docker exec -it broker bash
+
 	/bin/kafka-topics --bootstrap-server=localhost:9092 --list
 
 7. DISPLAY TOPiC MESSAGES
