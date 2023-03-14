@@ -26,7 +26,7 @@ The following 2 diagrams provide details on what the Playground is and how to us
 
     curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
     &nbsp;&nbsp;&nbsp;-X POST \
-    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer  <INGEST TOKEN 1>" \
+    &nbsp;&nbsp;&nbsp;-H "Authorization: Bearer [INGEST TOKEN 1]" \
     &nbsp;&nbsp;&nbsp;-d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
 
     curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
