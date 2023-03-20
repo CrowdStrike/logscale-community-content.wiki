@@ -54,15 +54,15 @@ Once the environment is running access the LogScale management UI on port 8080. 
 4. Send 2 test Events and confirm that they appear in Repo1. 
 
 ```
-    curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
-      -X POST \
-      -H "Authorization: Bearer [REPO1 INGEST TOKEN]" \
-      -d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
+curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
+  -X POST \
+  -H "Authorization: Bearer [REPO1 INGEST TOKEN]" \
+  -d '{"level":"INFO","type":"forward","message":"Forward this on to the Kafka Queue"}'
 
-    curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
-      -X POST \
-      -H "Authorization: Bearer [REPO1 INGEST TOKEN]" \
-      -d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
+curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
+  -X POST \
+  -H "Authorization: Bearer [REPO1 INGEST TOKEN]" \
+  -d '{"level":"INFO","type":"ignore","message":"Do not forward this on"}'
 ```
 
 4. Create a new Event Forwarder
@@ -72,13 +72,13 @@ Once the environment is running access the LogScale management UI on port 8080. 
    Specify the following settings:
 
 ```
-         Name: NewEventForwarder
+Name: NewEventForwarder
 
-         Topic: forwardedEvents
+Topic: forwardedEvents
 
-         Properties:
-            * bootstrap.servers=broker:29092
-            * batch.size=100
+Properties:
+  * bootstrap.servers=broker:29092
+  * batch.size=100
 ```
 
 5. Create a Forwarding rule that forwards everything with "type=forward" to the new Event Forwarder
@@ -88,9 +88,8 @@ Once the environment is running access the LogScale management UI on port 8080. 
    Specify the following settings:
   
 ```
-         The results of: type=forward
-
-         Are forwarded through: NewEventForwarder
+The results of: type=forward
+Are forwarded through: NewEventForwarder
 ```
 
    If available, Test the Connection
@@ -128,25 +127,26 @@ Once the environment is running access the LogScale management UI on port 8080. 
     Update the value of [REPO2 INGEST TOKEN] in the following command and issue it on the command line of the host running the Playground
 
 ```
-   curl -s http://localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
-     "name": "kafka-connect-splunk",
-     "config": {
-       "name": "kafka-connect-splunk",
-       "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",
-       "tasks.max": "3",
-       "topics": "eventForward",
-       "splunk.indexes": "main",
-       "splunk.hec.uri": "http://humio:8080",
-       "splunk.hec.ssl.validate.certs": "false",
-       "splunk.hec.raw": "true",
-       "splunk.hec.ack.enabled": "false",
-       "splunk.hec.token": "[REPO2 INGEST TOKEN]",
-       "value.converter": "org.apache.kafka.connect.json.JsonConverter",
-       "key.converter": "org.apache.kafka.connect.storage.StringConverter",
-       "key.converter.schemas.enable": "false",
-       "value.converter.schemas.enable": "false"
-     }
-   }'
+curl -s http://localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
+  "name": "kafka-connect-splunk",
+  "config": {
+    "name": "kafka-connect-splunk",
+    "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",
+    "tasks.max": "3",
+    "topics": "eventForward",
+    "splunk.indexes": "main",
+    "splunk.hec.uri": "http://humio:8080",
+    "splunk.hec.ssl.validate.certs": "false",
+    "splunk.hec.raw": "true",
+    "splunk.hec.ack.enabled": "false",
+    "splunk.hec.token": "[REPO2 INGEST TOKEN]",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}'
+```
 
 11. REPEAT STEP 4
 
