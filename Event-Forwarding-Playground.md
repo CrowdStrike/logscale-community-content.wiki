@@ -3,7 +3,7 @@ The Event Forwarding Playground is a self-contained docker environment made avai
 The following 2 diagrams provide details on what the Playground is and how to use it.
 
 
-### Containers and their their interactions
+### Containers and their interactions
 <img width="450" alt="EVENT FORWARDING SETUP - OVERVIEW" src="https://user-images.githubusercontent.com/92693754/224853624-c29f2410-4f49-4c1b-af10-8d7aa96e66ec.png">
 
 Once the Playground is up there will be 3 containers running the latest stable releases of LogScale and Kafka from the Humio docker repository and a version of Kafka Connect. These instances are not configured to persist configurations and therefore you may find that between restarts you lose configuration settings.
@@ -103,7 +103,7 @@ Once the environment is running access the LogScale management UI on port 8080. 
 
 	`/bin/kafka-topics --bootstrap-server=localhost:9092 --list`
 
-  You should see a Topic called "forwardedEvents"
+   You should see a Topic called "forwardedEvents"
 
 8. DISPLAY TOPIC MESSAGES
 
@@ -145,4 +145,4 @@ Once the environment is running access the LogScale management UI on port 8080. 
 
 11. REPEAT STEP 4
 
-   Once you have repeated Step 4 you should see 2 new Events in Repo1 and the single Event in Repo2 that matches "type=forward".
+    Once you have repeated Step 4 you should see 2 new Events in Repo1 and the single Event in Repo2 that matches "type=forward".
