@@ -24,7 +24,7 @@ The playground follows the following workflow when running and configured for Ev
 6. Kafka Connect is monitoring the Topic for new Events. On arrival Kafka Connect picks up the Event and applied a default JSON formatter
 7. Kafka Connect sends the Event back to LogScale to a different repository using the HEC end-point and associated ingest token.
 
-**Note: The playground includes the LogScale and Splunk Kafka Connect plugins. other plugins can be added for testing by copying them to the data directory and referencing them in the Kafka Connect configuration** 
+**Note: The playground includes the LogScale and Splunk Kafka Connect plugins. Other plugins can be added for testing by copying them to the data directory and referencing them in the Kafka Connect configuration** 
 
 
 # Setup up the Playground
@@ -47,9 +47,11 @@ The playground follows the following workflow when running and configured for Ev
 # Details instructions for setting up Event Forwarding
 Once the environment is running access the LogScale management UI on port 8080. It should be accessible from localhost as well as the hosts remote address - http://localhost:8080
 
-1. You will need to provide a valid Self-Hosted License file when prompted.
+1. You will need to provide a valid Self-Hosted License file when prompted. A Trial license can be obtained from here - https://www.crowdstrike.com/products/observability/falcon-logscale/. For Enterprise customers with active Subscriptions please reach out to your Account Manager.
+
 2. Create a new Repository called "Repo1"
-3. Create an Ingest Token called "Repo1" and set the parser to "json". Take a copy of the Ingest Token.
+
+3. Create an Ingest Token called "Repo1" and set the parser to "json". Take a copy of the Ingest Token you will need it later when referenced as [REPO1 INGEST TOKEN]
 
 4. Send 2 test Events and confirm that they appear in Repo1. 
 
@@ -77,7 +79,7 @@ Once the environment is running access the LogScale management UI on port 8080. 
             * bootstrap.servers=broker:29092
             * batch.size=100
 
-5. Create a Forwarding rule that forwards everything with type=forward to the new Event Forwarder
+5. Create a Forwarding rule that forwards everything with "type=forward" to the new Event Forwarder
    
    `Repo1 | Settings | Event Forwarding | Add Forwarding Rule`
 
@@ -87,37 +89,53 @@ Once the environment is running access the LogScale management UI on port 8080. 
 
          Are forwarded through: NewEventForwarder
 
-   If available Test the Connection
+   If available, Test the Connection
 
-6. DISPLAY TOPICS
+6. REPEAT STEP 4
 
-	docker exec -it broker bash
+   Once you have repeated Step 4 you should see 2 new log messages in Repo1
 
-	/bin/kafka-topics --bootstrap-server=localhost:9092 --list
+7. DISPLAY TOPICS
 
-7. DISPLAY TOPiC MESSAGES
+   From the host running the Playground open a shell on the Kafka docker and list out the topics
 
-	/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic eventForward2 --from-beginning
+	`docker exec -it broker bash`
 
-8. CREATE NEW REPO RECEIVE FORWARDED LOGS
+	`/bin/kafka-topics --bootstrap-server=localhost:9092 --list`
 
-	INGEST TOKEN: <INGEST TOKEN>
+  You should see a Topic called "forwardedEvents"
 
-9. CONFIGURE KAFKA CONNECT
+8. DISPLAY TOPIC MESSAGES
 
-   curl -s http://<LOGSCALE URL>:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
+   From the same shell connection in Step 7 issue the following command
+
+	`/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic eventForward2 --from-beginning`
+
+   You should see 1 Event, the one with "type=forward"
+
+9. CREATE NEW REPO RECEIVE FORWARDED LOGS
+
+   Create a new Repository called "Repo2"
+
+   Create an Ingest Token called "Repo2" and set the parser to "json". Take a copy of the Ingest Token you will need it later when referenced as [REPO2 INGEST TOKEN]
+
+10. CONFIGURE KAFKA CONNECT
+ 
+    Update the value of [REPO2 INGEST TOKEN] in the following command and issue it on the command line of the host running the Playground
+
+   curl -s http://localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{<br>
    &nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk",<br>
    &nbsp;&nbsp;&nbsp;"config": {<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "kafka-connect-splunk",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"tasks.max": "3",<br>
-   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"topics": "eventForward2",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"topics": "eventForward",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.indexes": "main",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.uri": "http://humio:8080",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ssl.validate.certs": "false",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.raw": "true",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.ack.enabled": "false",<br>
-   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.token": "[INGEST TOKEN 2]",<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"splunk.hec.token": "[REPO2 INGEST TOKEN]",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"value.converter": "org.apache.kafka.connect.json.JsonConverter",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter": "org.apache.kafka.connect.storage.StringConverter",<br>
    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"key.converter.schemas.enable": "false",<br>
@@ -125,9 +143,6 @@ Once the environment is running access the LogScale management UI on port 8080. 
    &nbsp;&nbsp;&nbsp;}<br>
    }'<br>
 
+11. REPEAT STEP 4
 
-
-
-
-
-
+   Once you have repeated Step 4 you should see 2 new Events in Repo1 and the single Event in Repo2 that matches "type=forward".
