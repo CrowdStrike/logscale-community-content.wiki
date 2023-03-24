@@ -1,0 +1,1 @@
+# LogScale Query Primer
