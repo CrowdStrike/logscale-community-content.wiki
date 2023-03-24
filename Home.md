@@ -1,6 +1,6 @@
 Welcome to the LogScale and FLTR community wiki! The wiki contains the following:
 
-- [LogScale Foundational Building Blocks](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Foundational-Building-Blocks): this is a list of common questions we've seen in the field. If you've ever wondered how to accomplish X to get to Y, this is likely the place to start. 
+- [LogScale Query Building Blocks](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Query-Building-Blocks): this is a list of common questions we've seen in the field. If you've ever wondered how to accomplish X to get to Y, this is likely the place to start. 
 
 - [Additional LogScale Function Examples](https://github.com/CrowdStrike/logscale-community-content/wiki/Additional-LogScale-Function-Examples): these are examples of using a few of the common functions within LogScale. The full function documentation [can be found here](https://library.humio.com/falcon-logscale/functions.html). 
 
