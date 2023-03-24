@@ -2,7 +2,7 @@ Welcome to the LogScale and FLTR community wiki! The wiki contains the following
 
 - [LogScale Query Building Blocks](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Query-Building-Blocks): this is a list of common questions we've seen in the field. If you've ever wondered how to accomplish X to get to Y, this is likely the place to start. 
 
-- [Additional LogScale Function Examples](https://github.com/CrowdStrike/logscale-community-content/wiki/Additional-LogScale-Function-Examples): these are examples of using a few of the common functions within LogScale. The full function documentation [can be found here](https://library.humio.com/falcon-logscale/functions.html). 
+- [LogScale Function Addendum](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Function-Addendum): these are examples of using a few of the common functions within LogScale. The full function documentation [can be found here](https://library.humio.com/falcon-logscale/functions.html). 
 
 - [FLTR Hunting and Investigations](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Hunting-and-Investigations): ever wondered how to hunt through Falcon telemetry data, aka FDR? This is likely the best place to start. 
 
