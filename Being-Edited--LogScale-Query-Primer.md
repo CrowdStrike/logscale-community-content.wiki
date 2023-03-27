@@ -63,6 +63,7 @@ Adding comments to query syntax in-line is extremely useful and simple. Comments
 <div align="center">Example of commented query</div>
 
 
+
 Adding comments to your syntax is a great way to facilitate knowledge transfer and make query triage much easier.
 
 ## Handling timestamps
@@ -86,6 +87,7 @@ Once in the appropriate epoch format, timestamps can be converted using `formatT
 
 ![image_converting_time_230327](https://user-images.githubusercontent.com/53878381/227956019-559fa23e-2d77-4b63-9ff7-694257ced22f.png)
 <div align="center">Converting time</div>
+
 
 
 **Important**: as you can see highlighted above, LogScale will automatically convert displayed timestamps to match your browsers default timezone. This default can be changed in your LogScale profile or you can change it ad hoc by using the dropdown selector. All timestamps are stored in UTC.
