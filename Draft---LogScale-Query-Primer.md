@@ -21,7 +21,7 @@ If you forget, or want to know what other fields are tagged, you can just look i
 ![image_tagged_fields_230327](https://user-images.githubusercontent.com/53878381/227951069-053c42ff-d32e-4d7f-9b4d-3872d5f60ddd.png)
 Fields that are tagged
 
-# Capitalization Matters
+## Capitalization Matters
 
 LogScale is case sensitive when specifying fields and values. In a later section, we’ll cover how to override this with regex, for now just know that you will want to pay attention to the capitalization of commonly used fields like **event_platform**.
 
