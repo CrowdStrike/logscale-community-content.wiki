@@ -12,7 +12,7 @@ Onward.
 
 ## Watch out for the hashtag on #event_simpleName and #cid
 
-This is a very minor thing, but definitely something to be cognizant of. LogScale has the ability to apply “tags" to fields. In doing so, it allows LogScale to quickly and efficiently organize, include, or exclude large collections of events as you search. The application of tags to raw telemetry is all done for you transparently when dealing with Falcon LTR data by the parser. The reason we’re mentioning it is: two very important fields, event_simpleName and cid, are _tagged_ in LogScale. Because of this, when you specify an **event_simpleName** or **cid** value in your LogScale syntax, you need to put a # (hash or pound) in front of that field. That’s it.
+This is a very minor thing, but definitely something to be cognizant of. LogScale has the ability to apply “tags" to fields. In doing so, it allows LogScale to quickly and efficiently organize, include, or exclude large collections of events as you search. The application of tags to raw telemetry is all done for you transparently when dealing with Falcon LTR data by the parser. The reason we’re mentioning it is: two very important fields, `event_simpleName` and `cid`, are _tagged_ in LogScale. Because of this, when you specify an `event_simpleName` or `cid` value in your LogScale syntax, you need to put a # (hash or pound) in front of that field. That’s it.
 
 `#event_simpleName=ProcessRollup2 #cid=123456789012345678901234`
 
@@ -23,7 +23,7 @@ Fields that are tagged
 
 ## Capitalization Matters
 
-LogScale is case sensitive when specifying fields and values. In a later section, we’ll cover how to override this with regex, for now just know that you will want to pay attention to the capitalization of commonly used fields like **event_platform**.
+LogScale is case sensitive when specifying fields and values. In a later section, we’ll cover how to override this with regex, for now just know that you will want to pay attention to the capitalization of commonly used fields like `event_platform`.
 
 `event_platform=Lin`
 
@@ -34,7 +34,7 @@ Capitalization matters
 
 ## Say goodbye to _decimal and _readable
 
-When viewing Falcon data in Event Search, many fields end with the string **_decimal** and **_readable**. Examples would be **ProcessStartTime_decimal**, **TargetProcessId_decimal**, **UserSid_readable**, etc. Did you know that the sensor doesn’t actually send this data? It was a design decision made over 10 years ago. These strings are appended to the target field after the event reaches the CrowdStrike Security Cloud. In an attempt to fend off carpal tunnel, and keep things tidy, we do away with these now-extraneous bits in LTR. If you have searches that include **_decimal** or **_readable** field names in Event Search, you can just omit those dangling modifiers when using LogScale.
+When viewing Falcon data in Event Search, many fields end with the string `_decimal` and `_readable`. Examples would be `ProcessStartTime_decimal`, `TargetProcessId_decimal`, `UserSid_readable`, etc. Did you know that the sensor doesn’t actually send this data? It was a design decision made over 10 years ago. These strings are appended to the target field after the event reaches the CrowdStrike Security Cloud. In an attempt to fend off carpal tunnel, and keep things tidy, we do away with these now-extraneous bits in LTR. If you have searches that include `_decimal` or `_readable` field names in Event Search, you can just omit those dangling modifiers when using LogScale.
 
 `#event_simpleName=ProcessRollup2 UserSid="S-1-5-18" TargetProcessId=8619187594`
 
@@ -48,7 +48,8 @@ The tab-to-complete feature works automatically as you start typing in LogScale.
 Tab to complete syntax
 
 ## Adding comments in query syntax
-Adding comments to query syntax in-line is extremely useful and simple. Comments can be created by typing two forward slashes ( // ) in the LogScale search query bar. The comment will highlight in green. You can add as many comments as you’d like as you search. Here is a quick example:
+
+Adding comments to query syntax in-line is extremely useful and simple. Comments can be created by typing two forward slashes ( `//` ) in the LogScale search query bar. The comment will highlight in green. You can add as many comments as you’d like as you search. Here is a quick example:
 
 `// Get all ProcessRollup2 events`
 `#event_simpleName=ProcessRollup2`
@@ -72,7 +73,7 @@ An easy rule is: epoch time stamps should have 13 digits and no decimal places. 
 `// Account for microseconds or remove decimal point in timestamp`
 `| myTimeStamp := myTimeStamp * 1000`
 
-Once in the appropriate epoch format, timestamps can be converted using **formatTime** following [the instructions here](https://library.humio.com/falcon-logscale/functions-formattime.html). A quick example would be:
+Once in the appropriate epoch format, timestamps can be converted using `formatTime` following [the instructions here](https://library.humio.com/falcon-logscale/functions-formattime.html). A quick example would be:
 
 `#event_simpleName=ProcessRollup2`
 `// Convert ProcessStartTime to proper epoch format`
@@ -96,7 +97,7 @@ In Event Search, we would typically use eval in places where the assignment oper
 
 `| timeDelta := now() - (ProcessStartTime*1000)`
 
-What this says is: assign the value of the field **timeDelta** the product of the current time minus the value or **ProcessStartTime** multiplied by **1000**.
+What this says is: assign the value of the field `timeDelta` the product of the current time minus the value or `ProcessStartTime` multiplied by `1000`.
 
 ## Simple aggregations using field list shortcuts
 
@@ -117,13 +118,13 @@ If you love regular expressions, you’re going to really love LogScale. Regular
 
 `#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(System32|SysWow64)\\/i`
 
-The following looks for process execution events with an **ImageFileName** field that includes one of the following two values (with case insensitivity enabled): **\System32\** or **\SysWow64\**
+The following looks for process execution events with an `ImageFileName` field that includes one of the following two values (with case insensitivity enabled): `\System32\` or `\SysWow64\`
 
 A few important things to note:
 
-A starting and trailing wildcard is assumed. You don’t need to add **.*** to the beginning or or the end of your regex. If you want a literal string-beginning or string-ending, you can anchor your regex with a **^** or **$** respectively (e.g. **/^powershell\.exe$/i**).
+A starting and trailing wildcard is assumed. You don’t need to add `.*` to the beginning or or the end of your regex. If you want a literal string-beginning or string-ending, you can anchor your regex with a `^` or `$` respectively (e.g. `/^powershell\.exe$/i`).
 
-You can make your regex case insensitive by adding an **i** at the end of the statement outside of the trailing forward slash.
+You can make your regex case insensitive by adding an `i` at the end of the statement outside of the trailing forward slash.
 
 You’re free to include field extractions in-line as well. Example:
 
@@ -139,7 +140,7 @@ On occasion, you may want to leverage case statements to complete string substit
 `UserIsAdmin=0 | UserIsAdmin := "False" ;`
 `* }`
 
-This is what we call a _destructive_ case statement. The statement looks at the field **UserIsAdmin** and, if the value of that field is “1,” it overwrites it with the string “True.” If the value of that field is “0,” it overwrites that value with “False.”
+This is what we call a _destructive_ case statement. The statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it overwrites it with the string “True.” If the value of that field is “0,” it overwrites that value with “False.”
 
 Non-destructive case statements can also be used:
 
@@ -148,7 +149,7 @@ Non-destructive case statements can also be used:
 `UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`
 `* }`
 
-Now, the statement looks at the field **UserIsAdmin** and, if the value of that field is “1,” it sets the value of a new string **UserIsAdmin_Readable** to “True.” If the value of that field is “0,” it sets the value of the new string **UserIsAdmin_Readable** to “False.”
+Now, the statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it sets the value of a new string `UserIsAdmin_Readable` to “True.” If the value of that field is “0,” it sets the value of the new string `UserIsAdmin_Readable` to “False.”
 
 ![image_non_destructive_case_230327](https://user-images.githubusercontent.com/53878381/227958074-647f84ff-a53a-4946-ab80-37eae0e53b09.png)
 Non-destructive case statement
@@ -179,7 +180,7 @@ A large list of case statement transforms, for those interested, can be found on
 
 ## Formatting query output with select
 
-In LogScale, using the **select** function is akin to using **table** in Event Search. After you have a fully formed query, and want to organize output into a tabular format, an example is below:
+In LogScale, using the ``select`` function is akin to using `table` in Event Search. After you have a fully formed query, and want to organize output into a tabular format, an example is below:
 
 `// Get all user logon events for User SID S-1-5-21-*`
 `#event_simpleName=UserLogon event_platform=Win UserSid="S-1-5-21-*"`
@@ -191,11 +192,11 @@ In LogScale, using the **select** function is akin to using **table** in Event S
 ![image_output_select_aggregaation_230327](https://user-images.githubusercontent.com/53878381/227958811-1769c6df-a1f6-47f4-98df-be71ff966a6d.png)
 Output of select aggregation
 
-The function **table** still exists in LogScale, however, **select** is more efficient.
+The function `table` still exists in LogScale, however, `select` is more efficient.
 
 ## Format query output with groupBy
 
-One of the more powerful aggregate functions in LogScale is the use of _**groupBy**_. The function _**groupBy**_ is akin to _**stats**_ in Event Search. One thing to keep in mind when using _**groupBy**_ is the use of parentheticals and square brackets. To invoke an aggregate function, you _open_ with parentheses. To perform that aggregation on multiple fields, you encase your fields or conditions in square brackets.
+One of the more powerful aggregate functions in LogScale is the use of `groupBy`. The function `groupBy` is akin to `stats` in Event Search. One thing to keep in mind when using `groupBy` is the use of parentheticals and square brackets. To invoke an aggregate function, you _open_ with parentheses. To perform that aggregation on multiple fields, you encase your fields or conditions in square brackets.
 
 `#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\powershell\.exe/i`
 `| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
@@ -203,17 +204,17 @@ One of the more powerful aggregate functions in LogScale is the use of _**groupB
 ![image_groupby_aggregation_230327](https://user-images.githubusercontent.com/53878381/227959580-4a0a81ef-1616-4146-a98b-7b89f816bb46.png)
 Use of groupBy aggregation
 
-If we were to isolate the _**groupBy**_ statement above to make the clustering a little easier to understand, it would look like this:
+If we were to isolate the `groupBy` statement above to make the clustering a little easier to understand, it would look like this:
 
 `| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
 
-Note the use of the square brackets after invoking _**function**_. This is because we want to use multiple aggregations in this _**groupBy**_.
+Note the use of the square brackets after invoking `function`. This is because we want to use multiple aggregations in this `groupBy`.
 
-If you wanted to _**groupBy**_ multiple fields, you would also use square brackets. As an example:
+If you wanted to `groupBy` multiple fields, you would also use square brackets. As an example:
 
 `| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
 
-Note the first two fields specified immediately after _**groupBy**_.
+Note the first two fields specified immediately after `groupBy`.
 
 The same principle would be applied if we wanted to collect multiple fields.
 
@@ -251,7 +252,7 @@ Multiple dynamic search boxes can be added to queries as desired. The format is:
 
 `FieldToSearch=?nameOfTextBox`
 
-Note that _**nameOfTextBox**_ can be changed to any string, but can not include spaces in this view (they can be edited in Dashboards).
+Note that `nameOfTextBox` can be changed to any string, but can not include spaces in this view (they can be edited in Dashboards).
 
 ## Using widget visualizations
 
@@ -298,7 +299,7 @@ When you select a visualization, the format pane will automatically adjust to in
 
 ## Using match statements
 
-Using the _**match**_ function can be interchangeable with the _**case**_ function. A good rule of thumb is: if you know the target field you want to transform exists, there are some performance advantages with using _**match**_. An example query using match might look like this:
+Using the `match` function can be interchangeable with the `case` function. A good rule of thumb is: if you know the target field you want to transform exists, there are some performance advantages with using `match`. An example query using match might look like this:
 
 `#event_simpleName=UserLogon event_platform=Lin`
 `| UserIsAdmin match {`
@@ -307,7 +308,7 @@ Using the _**match**_ function can be interchangeable with the _**case**_ functi
 `}`
 `| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`
 
-Since the field _**UserIsAdmin**_ will always be in the event _**UserLogon**_, using _**match**_ can help improve the performance of large queries.
+Since the field `UserIsAdmin` will always be in the event `UserLogon`, using `match` can help improve the performance of large queries.
 
 The format is:
 
@@ -367,7 +368,7 @@ Non-exclusionary regex
 
 Now that we have documented some useful capabilities, let’s go over the basics of building a query.
 
-First rule, if you can start you query using any field that is tagged (demarcated with a pound sign), do it! This allows LogScale to efficiently and ruthlessly discard large swaths of events that you are not interested in. The field used most often is _**#event_simpleName**_.
+First rule, if you can start you query using any field that is tagged (demarcated with a pound sign), do it! This allows LogScale to efficiently and ruthlessly discard large swaths of events that you are not interested in. The field used most often is `#event_simpleName`.
 
 In the example below, we’ll look for any PowerShell execution on a Windows system that includes flags for an encoded command line and is being run by the system user.
 
@@ -380,7 +381,7 @@ Next, we’ll look for all PowerShell executions:
 `#event_simpleName=ProcessRollup2 event_platform=Win`
 `| ImageFileName=/\powershell(_ise)?.exe/i`
 
-In this instance, we're using a regex function on the field _**ImageFileName**_ to look for the strings _**powershell.exe**_ or _**powershell_ise.exe**_. The letter _**i**_ outside of the trailing forward slash indicates that it should ignore case sensitivity.
+In this instance, we're using a regex function on the field `ImageFileName` to look for the strings `powershell.exe` or `powershell_ise.exe`. The letter `i` outside of the trailing forward slash indicates that it should ignore case sensitivity.
 
 Now, we want to find command line flags that are indicative of an encoded command being run. Since there are a few options, we’ll use regex to account for the different permutations of the target flag.
 
@@ -403,7 +404,7 @@ If we wanted to get really fancy, we could pair this regex search with a string 
 `| ImageFileName=/\\powershell(_ise)?\.exe/i`
 `| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
 
-This performs the same search previously used, however, it now stores the flag value in a field named _**encodedFlagUsed**_.
+This performs the same search previously used, however, it now stores the flag value in a field named `encodedFlagUsed`.
 
 Per our search requirements, next is making sure this is being run by the system user:
 
@@ -440,7 +441,7 @@ You could also add a threshold, if desired with the test command:
 `| test(executionCount < 10)`
 `| sort(executionCount, order=asc)`
 
-We could trim the _**CommandLine**_ string using _**format**_ to only include the first 100 characters to make things more readable. We would add this before our final aggregation:
+We could trim the `CommandLine` string using `format` to only include the first 100 characters to make things more readable. We would add this before our final aggregation:
 
 `| format("%,.100s", field=CommandLine, as=CommandLine)`
 
@@ -451,7 +452,7 @@ If we wanted to do some visualization, we could change our parameters a bit to l
 ![image_final_output_trimmed_230327](https://user-images.githubusercontent.com/53878381/227965823-1e688083-691d-46b7-9bbf-1896a8bf7c2c.png)
 Final output with trimmed CommandLine string.
 
-Based on this data, the use of the flags _**enc**_ and _**encodedCommand**_ (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
+Based on this data, the use of the flags `enc` and `encodedCommand` (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
 
 ### Conclusion
 
