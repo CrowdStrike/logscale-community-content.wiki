@@ -180,7 +180,7 @@ We can then invoke it in line:
 | select([aid, UserName, UserSid, UserIsAdmin, UserIsAdmin_Readable])
 
 ![image_invoking_saved_query_230327](https://user-images.githubusercontent.com/53878381/227981546-dcf26429-3434-48ed-b653-19c14f96f826.png)
-Invoking saved query as a function
+<div align="center">Invoking saved query as a function</div>
 <br/>
 
 To be clear, Saved Queries can be complete queries with formatted output that you want to reference or parts of queries that you wish to invoke as functions. They are extremely flexible and powerful.
