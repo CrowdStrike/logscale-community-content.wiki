@@ -319,8 +319,8 @@ Using the `match` function can be interchangeable with the `case` function. A go
 
 `#event_simpleName=UserLogon event_platform=Lin`  <br/>
 `| UserIsAdmin match {`  <br/>
-    `1 => UserIsAdmin := "True" ;`  <br/>
-    `0 => UserIsAdmin := "False" ;`  <br/>
+     `1 => UserIsAdmin := "True" ;`  <br/>
+     `0 => UserIsAdmin := "False" ;`  <br/>
 `}`  <br/>
 `| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`  <br/>
 
@@ -329,8 +329,8 @@ Since the field `UserIsAdmin` will always be in the event `UserLogon`, using `ma
 The format is:
 
 `| targetField match {`  <br/>
-    `value1 => targetField := "substitution1" ;`  <br/>
-    `value2 => targetField := "substitution2" ;`  <br/>
+`value1 => targetField := "substitution1" ;`  <br/>
+`value2 => targetField := "substitution2" ;`  <br/>
 `}`  <br/>
 
 ## Using regular expression field extractions and matching
