@@ -130,9 +130,146 @@ You’re free to include field extractions in-line as well. Example:
 `#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(?<systemFolder>(System32|SysWow64))\\/i`
 `| groupBy([systemFolder, ImageFileName])`
 
+## Using case statements
 
+On occasion, you may want to leverage case statements to complete string substitutions within given fields. While there are several ways to accomplish this in LogScale, easiest and most common ways is below:
 
+`| case {`
+`UserIsAdmin=1 | UserIsAdmin := "True" ;`
+`UserIsAdmin=0 | UserIsAdmin := "False" ;`
+`* }`
 
+This is what we call a _destructive_ case statement. The statement looks at the field **UserIsAdmin** and, if the value of that field is “1,” it overwrites it with the string “True.” If the value of that field is “0,” it overwrites that value with “False.”
 
+Non-destructive case statements can also be used:
 
+`| case {`
+`UserIsAdmin=1 | UserIsAdmin_Readable := "True" ;`
+`UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`
+`* }`
 
+Now, the statement looks at the field **UserIsAdmin** and, if the value of that field is “1,” it sets the value of a new string **UserIsAdmin_Readable** to “True.” If the value of that field is “0,” it sets the value of the new string **UserIsAdmin_Readable** to “False.”
+
+![image_non_destructive_case_230327](https://user-images.githubusercontent.com/53878381/227958074-647f84ff-a53a-4946-ab80-37eae0e53b09.png)
+Non-destructive case statement
+
+A large list of case statement transforms, for those interested, can be found on CrowdStrike’s GitHub page [here](https://github.com/CrowdStrike/falcon-query-assets/tree/main/LogScale-and-FLTR/Queries/Falcon-Telemetry/Transforms).
+
+## Formatting query output with select
+
+In LogScale, using the **select** function is akin to using **table** in Event Search. After you have a fully formed query, and want to organize output into a tabular format, an example is below:
+
+`// Get all user logon events for User SID S-1-5-21-*`
+`#event_simpleName=UserLogon event_platform=Win UserSid="S-1-5-21-*"`
+`// Invoke saved query to enrich UserIsAdmin field`
+`| $ConvertUserIsAdmin()`
+`// Use select to output in tabular format`
+`| select([@timestamp, aid, ClientComputerName, UserName, LogonType, UserIsAdmin_Readable])`
+
+![image_output_select_aggregaation_230327](https://user-images.githubusercontent.com/53878381/227958811-1769c6df-a1f6-47f4-98df-be71ff966a6d.png)
+Output of select aggregation
+
+The function **table** still exists in LogScale, however, **select** is more efficient.
+
+## Format query output with groupBy
+
+One of the more powerful aggregate functions in LogScale is the use of _**groupBy**_. The function _**groupBy**_ is akin to _**stats**_ in Event Search. One thing to keep in mind when using _**groupBy**_ is the use of parentheticals and square brackets. To invoke an aggregate function, you _open_ with parentheses. To perform that aggregation on multiple fields, you encase your fields or conditions in square brackets.
+
+`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\powershell\.exe/i`
+`| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
+
+![image_groupby_aggregation_230327](https://user-images.githubusercontent.com/53878381/227959580-4a0a81ef-1616-4146-a98b-7b89f816bb46.png)
+Use of groupBy aggrgation
+
+If we were to isolate the _**groupBy**_ statement above to make the clustering a little easier to understand, it would look like this:
+
+`| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
+
+Note the use of the square brackets after invoking _**function**_. This is because we want to use multiple aggregations in this _**groupBy**_.
+
+If you wanted to _**groupBy**_ multiple fields, you would also use square brackets. As an example:
+
+`| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
+
+Note the first two fields specified immediately after _**groupBy**_.
+
+The same principle would be applied if we wanted to collect multiple fields.
+
+`| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect([CommandLine, UserSid])]))`
+
+Note how:
+
+`collect(CommandLine)`
+
+Becomes:
+
+`collect([CommandLine, UserSid])`
+
+This takes a little practice, but once mastered the syntax is logical and very easy to interpret. To assist, LogScale will insert a closing parenthesis or closing square bracket when you open one.
+
+## Creating dynamic text boxes in queries
+
+Another unique feature of LogScale is the ability to include editable text boxes in query syntax. When combined with Saved Queries, this becomes a quick and easy way to reuse queries when the target of a search — like usernames, hostnames, or Agent ID values — change, but the query needs to stay the same. Here is an example:
+
+`// Get all DNS Request events`
+`#event_simpleName=DnsRequest`
+`// Use regex to determine top level domain`
+`| DomainName=/\.?(?<topLevelDomain>\w+\.\w+$)/i`
+`// Create search box for top level domain`
+`| topLevelDomain=?topLevelDomain`
+`// Count number of domain variations by top level domain`
+`| groupBy(topLevelDomain, function=(count(DomainName, distinct=true, as=domainVariations)))`
+
+As you can see, there is now an editable text box that will modify the search. It will default to a wild card, but analysts can enter criteria in here that will dynamically modify the search.
+
+![image_dynamic_search_box_230327](https://user-images.githubusercontent.com/53878381/227960750-eb4f2c7d-7f8c-42d6-9eed-7f4575389738.png)
+Dynamic search box with entry
+
+Multiple dynamic search boxes can be added to queries as desired. The format is:
+
+`FieldToSearch=?nameOfTextBox`
+
+Note that _**nameOfTextBox**_ can be changed to any string, but can not include spaces in this view (they can be edited in Dashboards).
+
+## Using widget visualizations
+
+Visualizing aggregated data with widgets can add additional context and assist in the creation of custom dashboards. When running a simple query, like this:
+
+`#event_simpleName=OsVersionInfo`
+`| groupBy("ProductName")`
+
+Selecting the desired widget from the drop down is all that’s required.
+
+![image_bar_chart_widget_230327](https://user-images.githubusercontent.com/53878381/227961225-5ac6e1b5-92a8-4810-8afe-388972e96773.png)
+Bar chart widget
+
+LogScale will only allow you to select compatible widgets.
+
+The desired visualization widget can also be specified in the query itself. As an example:
+
+`EventType = "Event_ExternalApiEvent" ExternalApiType = "Event_DetectionSummaryEvent"`
+`| sankey(source="Tactic",target="Technique", weight=count(AgentIdString))`
+
+![image_sankey_widget_230327](https://user-images.githubusercontent.com/53878381/227961615-c3188c4a-37cb-49a7-bf83-92e6a9846dc5.png)
+Sankey widget
+
+The “Save” button can be leveraged to add any query or widget to a custom dashboard.
+
+## Customizing visualizations using the format pane
+
+After creating a visualization, you can customize its appearance using the format pane on the right hand side of the screen. It’s identified by a paintbrush icon.
+
+Let’s create a quick pie chart:
+
+`EventType="Event_ExternalApiEvent" ExternalApiType="Event_DetectionSummaryEvent"`
+`| groupBy(Severity)`
+
+![image_pie_chart_widget_230327](https://user-images.githubusercontent.com/53878381/227962030-fabdb159-075e-4aec-aa07-afac3d576d97.png)
+Pie Chart widget.
+
+By clicking the paintbrush in the middle left, we can change view, color, and series options for our chart…
+
+![image_format_pane_usage_230327](https://user-images.githubusercontent.com/53878381/227962320-9afc3801-c547-424f-8180-3d35680c3e96.png)
+Format pane usage.
+
+When you select a visualization, the format pane will automatically adjust to include all available options. Please pick better colors than I did.
