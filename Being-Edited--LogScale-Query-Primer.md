@@ -74,17 +74,17 @@ One very important thing to note is that LogScale functions expect epoch timesta
 
 An easy rule is: epoch time stamps should have 13 digits and no decimal places. If they have only 10 digits, or contain 10 digits before the decimal point, you can simply multiply the target timestamp field by 1000.
 
-`// Account for microseconds or remove decimal point in timestamp`
+`// Account for microseconds or remove decimal point in timestamp`  <br/>
 `| myTimeStamp := myTimeStamp * 1000`
 
 Once in the appropriate epoch format, timestamps can be converted using `formatTime` following [the instructions here](https://library.humio.com/falcon-logscale/functions-formattime.html). A quick example would be:
 
-`#event_simpleName=ProcessRollup2`
-`// Convert ProcessStartTime to proper epoch format`
-`| ProcessStartTime := ProcessStartTime * 1000`
-`// Convert epoch Time to Human Time`
-`| HumanTime := formatTime("%Y-%m-%d %H:%M:%S.%L", field=ProcessStartTime, locale=en_US, timezone=Z)`
-`| select([ProcessStartTime, HumanTime, aid, ImageFileName])`
+`#event_simpleName=ProcessRollup2`  <br/>
+`// Convert ProcessStartTime to proper epoch format`  <br/>
+`| ProcessStartTime := ProcessStartTime * 1000`  <br/>
+`// Convert epoch Time to Human Time`  <br/>
+`| HumanTime := formatTime("%Y-%m-%d %H:%M:%S.%L", field=ProcessStartTime, locale=en_US, timezone=Z)`  <br/>
+`| select([ProcessStartTime, HumanTime, aid, ImageFileName])`  <br/>
 
 ![image_converting_time_230327](https://user-images.githubusercontent.com/53878381/227956019-559fa23e-2d77-4b63-9ff7-694257ced22f.png)
 <div align="center">Converting time</div>
@@ -134,26 +134,26 @@ You can make your regex case insensitive by adding an `i` at the end of the stat
 
 You’re free to include field extractions in-line as well. Example:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(?<systemFolder>(System32|SysWow64))\\/i`
+`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(?<systemFolder>(System32|SysWow64))\\/i`  <br/>
 `| groupBy([systemFolder, ImageFileName])`
 
 ## Using case statements
 
 On occasion, you may want to leverage case statements to complete string substitutions within given fields. While there are several ways to accomplish this in LogScale, easiest and most common ways is below:
 
-`| case {`
-`UserIsAdmin=1 | UserIsAdmin := "True" ;`
-`UserIsAdmin=0 | UserIsAdmin := "False" ;`
-`* }`
+`| case {`  <br/>
+`UserIsAdmin=1 | UserIsAdmin := "True" ;`  <br/>
+`UserIsAdmin=0 | UserIsAdmin := "False" ;`  <br/>
+`* }`  <br/>
 
 This is what we call a _destructive_ case statement. The statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it overwrites it with the string “True.” If the value of that field is “0,” it overwrites that value with “False.”
 
 Non-destructive case statements can also be used:
 
-`| case {`
-`UserIsAdmin=1 | UserIsAdmin_Readable := "True" ;`
-`UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`
-`* }`
+`| case {`  <br/>
+`UserIsAdmin=1 | UserIsAdmin_Readable := "True" ;`  <br/>
+`UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`  <br/>
+`* }`  <br/>
 
 Now, the statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it sets the value of a new string `UserIsAdmin_Readable` to “True.” If the value of that field is “0,” it sets the value of the new string `UserIsAdmin_Readable` to “False.”
 
@@ -175,9 +175,9 @@ We will run that case statement by itself and save it as a “Saved Query” wit
 
 We can then invoke it in line:
 
-#event_simpleName=UserLogon
-| $UserIsAdmin()
-| select([aid, UserName, UserSid, UserIsAdmin, UserIsAdmin_Readable])
+`#event_simpleName=UserLogon`  <br/>
+`| $UserIsAdmin()`  <br/>
+`| select([aid, UserName, UserSid, UserIsAdmin, UserIsAdmin_Readable])`  <br/>
 
 ![image_invoking_saved_query_230327](https://user-images.githubusercontent.com/53878381/227981546-dcf26429-3434-48ed-b653-19c14f96f826.png)
 <div align="center">Invoking saved query as a function</div>
@@ -191,12 +191,12 @@ A large list of case statement transforms, for those interested, can be found on
 
 In LogScale, using the ``select`` function is akin to using `table` in Event Search. After you have a fully formed query, and want to organize output into a tabular format, an example is below:
 
-`// Get all user logon events for User SID S-1-5-21-*`
-`#event_simpleName=UserLogon event_platform=Win UserSid="S-1-5-21-*"`
-`// Invoke saved query to enrich UserIsAdmin field`
-`| $ConvertUserIsAdmin()`
-`// Use select to output in tabular format`
-`| select([@timestamp, aid, ClientComputerName, UserName, LogonType, UserIsAdmin_Readable])`
+`// Get all user logon events for User SID S-1-5-21-*`  <br/>
+`#event_simpleName=UserLogon event_platform=Win UserSid="S-1-5-21-*"`  <br/>
+`// Invoke saved query to enrich UserIsAdmin field`  <br/>
+`| $ConvertUserIsAdmin()`  <br/>
+`// Use select to output in tabular format`  <br/>
+`| select([@timestamp, aid, ClientComputerName, UserName, LogonType, UserIsAdmin_Readable])`  <br/>
 
 ![image_output_select_aggregaation_230327](https://user-images.githubusercontent.com/53878381/227958811-1769c6df-a1f6-47f4-98df-be71ff966a6d.png)
 <div align="center">Output of select aggregation</div>
@@ -208,8 +208,8 @@ The function `table` still exists in LogScale, however, `select` is more efficie
 
 One of the more powerful aggregate functions in LogScale is the use of `groupBy`. The function `groupBy` is akin to `stats` in Event Search. One thing to keep in mind when using `groupBy` is the use of parentheticals and square brackets. To invoke an aggregate function, you _open_ with parentheses. To perform that aggregation on multiple fields, you encase your fields or conditions in square brackets.
 
-`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\powershell\.exe/i`
-`| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
+`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\powershell\.exe/i`  <br/>
+`| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`  <br/>
 
 ![image_groupby_aggregation_230327](https://user-images.githubusercontent.com/53878381/227959580-4a0a81ef-1616-4146-a98b-7b89f816bb46.png)
 <div align="center">Use of groupBy aggregation</div>
@@ -245,14 +245,14 @@ This takes a little practice, but once mastered the syntax is logical and very e
 
 Another unique feature of LogScale is the ability to include editable text boxes in query syntax. When combined with Saved Queries, this becomes a quick and easy way to reuse queries when the target of a search — like usernames, hostnames, or Agent ID values — change, but the query needs to stay the same. Here is an example:
 
-`// Get all DNS Request events`
-`#event_simpleName=DnsRequest`
-`// Use regex to determine top level domain`
-`| DomainName=/\.?(?<topLevelDomain>\w+\.\w+$)/i`
-`// Create search box for top level domain`
-`| topLevelDomain=?topLevelDomain`
-`// Count number of domain variations by top level domain`
-`| groupBy(topLevelDomain, function=(count(DomainName, distinct=true, as=domainVariations)))`
+`// Get all DNS Request events`  <br/>
+`#event_simpleName=DnsRequest`  <br/>
+`// Use regex to determine top level domain`  <br/>
+`| DomainName=/\.?(?<topLevelDomain>\w+\.\w+$)/i`  <br/>
+`// Create search box for top level domain`  <br/>
+`| topLevelDomain=?topLevelDomain`  <br/>
+`// Count number of domain variations by top level domain`  <br/>
+`| groupBy(topLevelDomain, function=(count(DomainName, distinct=true, as=domainVariations)))`  <br/>
 
 As you can see, there is now an editable text box that will modify the search. It will default to a wild card, but analysts can enter criteria in here that will dynamically modify the search.
 
@@ -270,7 +270,7 @@ Note that `nameOfTextBox` can be changed to any string, but can not include spac
 
 Visualizing aggregated data with widgets can add additional context and assist in the creation of custom dashboards. When running a simple query, like this:
 
-`#event_simpleName=OsVersionInfo`
+`#event_simpleName=OsVersionInfo`  <br/>
 `| groupBy("ProductName")`
 
 Selecting the desired widget from the drop down is all that’s required.
@@ -283,7 +283,7 @@ LogScale will only allow you to select compatible widgets.
 
 The desired visualization widget can also be specified in the query itself. As an example:
 
-`EventType = "Event_ExternalApiEvent" ExternalApiType = "Event_DetectionSummaryEvent"`
+`EventType = "Event_ExternalApiEvent" ExternalApiType = "Event_DetectionSummaryEvent"`  <br/>
 `| sankey(source="Tactic",target="Technique", weight=count(AgentIdString))`
 
 ![image_sankey_widget_230327](https://user-images.githubusercontent.com/53878381/227961615-c3188c4a-37cb-49a7-bf83-92e6a9846dc5.png)
@@ -298,7 +298,7 @@ After creating a visualization, you can customize its appearance using the forma
 
 Let’s create a quick pie chart:
 
-`EventType="Event_ExternalApiEvent" ExternalApiType="Event_DetectionSummaryEvent"`
+`EventType="Event_ExternalApiEvent" ExternalApiType="Event_DetectionSummaryEvent"`  <br/>
 `| groupBy(Severity)`
 
 ![image_pie_chart_widget_230327](https://user-images.githubusercontent.com/53878381/227962030-fabdb159-075e-4aec-aa07-afac3d576d97.png)
@@ -317,45 +317,45 @@ When you select a visualization, the format pane will automatically adjust to in
 
 Using the `match` function can be interchangeable with the `case` function. A good rule of thumb is: if you know the target field you want to transform exists, there are some performance advantages with using `match`. An example query using match might look like this:
 
-`#event_simpleName=UserLogon event_platform=Lin`
-`| UserIsAdmin match {`
-    `1 => UserIsAdmin := "True" ;`
-    `0 => UserIsAdmin := "False" ;`
-`}`
-`| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`
+`#event_simpleName=UserLogon event_platform=Lin`  <br/>
+`| UserIsAdmin match {`  <br/>
+    `1 => UserIsAdmin := "True" ;`  <br/>
+    `0 => UserIsAdmin := "False" ;`  <br/>
+`}`  <br/>
+`| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`  <br/>
 
 Since the field `UserIsAdmin` will always be in the event `UserLogon`, using `match` can help improve the performance of large queries.
 
 The format is:
 
-`| targetField match {`
-    `value1 => targetField := "substitution1" ;`
-    `value2 => targetField := "substitution2" ;`
-`}`
+`| targetField match {`  <br/>
+    `value1 => targetField := "substitution1" ;`  <br/>
+    `value2 => targetField := "substitution2" ;`  <br/>
+`}`  <br/>
 
 ## Using regular expression field extractions and matching
 
 Regular expressions are an EXTREMELY powerful search tool and a core capability of LogScale. As mentioned in a previous section, regex can be invoked almost anywhere in LogScale using the query language. Below is a quick example of how to use a regular expression field extraction, combined with a case statement, to evaluate an application version. We’re looking for Chrome versions below 109.5414.
 
-`// Get InstalledApplication events for Google Chrome`
-`#event_simpleName=InstalledApplication AppName="Google Chrome"`
-`// Get latest AppVersion for each system`
-`| groupBy(aid, function=([selectLast([AppVendor, AppName, AppVersion, InstallDate])]))`
-`// Use regex to break AppVersion field into components`
-`| AppVersion = /(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<buildNumber>\d+)\.(?<subBuildNumber>\d+)$/i`
-`// Evaluate builds that need to be patched`
-`| case {`
-    `majorVersion>=110 | needsPatch := "No" ;`
-    `majorVersion>=109 AND buildNumber >= 5414 | needsPatch := "No" ;`
-    `majorVersion<=109 AND buildNumber < 5414 | needsPatch := "Yes" ;`
-    `majorVersion<=108 | needsPatch := "Yes" ;`
-`* }`
-`// Check for needed update  and Organize Output`
-`| needsPatch = "Yes"`
-`| select([aid, InstallDate, needsPatch, AppVendor, AppName, AppVersion, InstallDate])`
-`// Convert timestamp`
-`| InstallDate := InstallDate *1000`
-`| InstallDate := formatTime("%Y-%m-%d", field=InstallDate, locale=en_US, timezone=Z)`
+`// Get InstalledApplication events for Google Chrome`  <br/>
+`#event_simpleName=InstalledApplication AppName="Google Chrome"`  <br/>
+`// Get latest AppVersion for each system`  <br/>
+`| groupBy(aid, function=([selectLast([AppVendor, AppName, AppVersion, InstallDate])]))`  <br/>
+`// Use regex to break AppVersion field into components`  <br/>
+`| AppVersion = /(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<buildNumber>\d+)\.(?<subBuildNumber>\d+)$/i`  <br/>
+`// Evaluate builds that need to be patched`  <br/>
+`| case {`  <br/>
+    `majorVersion>=110 | needsPatch := "No" ;`  <br/>
+    `majorVersion>=109 AND buildNumber >= 5414 | needsPatch := "No" ;`  <br/>
+    `majorVersion<=109 AND buildNumber < 5414 | needsPatch := "Yes" ;`  <br/>
+    `majorVersion<=108 | needsPatch := "Yes" ;`  <br/>
+`* }`  <br/>
+`// Check for needed update  and Organize Output`  <br/>
+`| needsPatch = "Yes"`  <br/>
+`| select([aid, InstallDate, needsPatch, AppVendor, AppName, AppVersion, InstallDate])`  <br/>
+`// Convert timestamp`  <br/>
+`| InstallDate := InstallDate *1000`  <br/>
+`| InstallDate := formatTime("%Y-%m-%d", field=InstallDate, locale=en_US, timezone=Z)`  <br/>
 
 ![image_evaluations_with_case_statements_230327](https://user-images.githubusercontent.com/53878381/227963566-f129ceca-e5f5-4a95-a825-f67b6f5374e4.png)
 <div align="center">Evaluations with case statements</div>
@@ -373,9 +373,9 @@ What this looks for is a file with a name that is three characters long and has 
 
 We can also use non-strict field extractions like so:
 
-`#event_simpleName=ProcessRollup2 ImageFileName=/\\(?<fileName>\w+\.\w+$)/i`
-`| regex("(?<fourLetterFileName>^\w{4})\.exe", field=fileName, strict=false)`
-`| groupBy([fileName, fourLetterFileName])`
+`#event_simpleName=ProcessRollup2 ImageFileName=/\\(?<fileName>\w+\.\w+$)/i`  <br/>
+`| regex("(?<fourLetterFileName>^\w{4})\.exe", field=fileName, strict=false)`  <br/>
+`| groupBy([fileName, fourLetterFileName])`  <br/>
 
 The above looks for file names that contain four characters. If that does not match, that field is left as null.
 
@@ -397,15 +397,15 @@ Okay, so the first step is we need all Windows process execution events. The eas
 
 Next, we’ll look for all PowerShell executions:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
 `| ImageFileName=/\powershell(_ise)?.exe/i`
 
 In this instance, we're using a regex function on the field `ImageFileName` to look for the strings `powershell.exe` or `powershell_ise.exe`. The letter `i` outside of the trailing forward slash indicates that it should ignore case sensitivity.
 
 Now, we want to find command line flags that are indicative of an encoded command being run. Since there are a few options, we’ll use regex to account for the different permutations of the target flag.
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
 `| CommandLine=/\-e(nc|ncodedcommand|ncoded)?\s+/i`
 
 We need to capture the following flags (no pun intended):
@@ -418,47 +418,47 @@ We need to capture the following flags (no pun intended):
 Using regex, we can make a single statement that accounts for all of these.
 
 If we wanted to get really fancy, we could pair this regex search with a string extraction to put the encoded command flag that was used in its own field. As an example:
-
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
-`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+ 
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`  <br/>
 
 This performs the same search previously used, however, it now stores the flag value in a field named `encodedFlagUsed`.
 
 Per our search requirements, next is making sure this is being run by the system user:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
-`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
-`| UserSid="S-1-5-18"`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`  <br/>
+`| UserSid="S-1-5-18"`  <br/>
 
 Finally, we will organize the output using groupBy to look for the least common command line variations and put them in ascending order of that count:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
-`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
-`| UserSid="S-1-5-18"`
-`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
-`| sort(executionCount, order=asc)`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`  <br/>
+`| UserSid="S-1-5-18"`  <br/>
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`  <br/>
+`| sort(executionCount, order=asc)`  <br/>
 
 Note, if you wanted to expand this to all users — not just the system user — you could delete or comment out the fourth line in the query like so:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
-`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
-`// | UserSid="S-1-5-18"`
-`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
-`| sort(executionCount, order=asc)`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`  <br/>
+`// | UserSid="S-1-5-18"`  <br/>
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`  <br/>
+`| sort(executionCount, order=asc)`  <br/>
 
 You could also add a threshold, if desired with the test command:
 
-`#event_simpleName=ProcessRollup2 event_platform=Win`
-`| ImageFileName=/\\powershell(_ise)?\.exe/i`
-`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
-`//| UserSid="S-1-5-18"`
-`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
-`| test(executionCount < 10)`
-`| sort(executionCount, order=asc)`
+`#event_simpleName=ProcessRollup2 event_platform=Win`  <br/>
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`  <br/>
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`  <br/>
+`//| UserSid="S-1-5-18"`  <br/>
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`  <br/>
+`| test(executionCount < 10)`  <br/>
+`| sort(executionCount, order=asc)`  <br/>
 
 We could trim the `CommandLine` string using `format` to only include the first 100 characters to make things more readable. We would add this before our final aggregation:
 
