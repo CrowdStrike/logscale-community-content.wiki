@@ -155,6 +155,28 @@ Non-destructive case statement
 
 A large list of case statement transforms, for those interested, can be found on CrowdStrike’s GitHub page [here](https://github.com/CrowdStrike/falcon-query-assets/tree/main/LogScale-and-FLTR/Queries/Falcon-Telemetry/Transforms).
 
+## Leveraging saved queries as functions
+
+In LogScale, users have the ability to save queries for fast and easy future reference. One extremely powerful capability LogScale also has is the ability to use saved queries as functions in new queries. Let’s use the example case statement from above.
+
+We will run that case statement by itself and save it as a “Saved Query” with the name “ConvertUserIsAdmin.”
+
+![image_saving_case_statement_query_230327](https://user-images.githubusercontent.com/53878381/227981022-e303aa4f-eaaa-4075-8a46-b2a0b6b0945e.png)
+Saving case statement query
+
+We can then invoke it in line:
+
+#event_simpleName=UserLogon
+| $UserIsAdmin()
+| select([aid, UserName, UserSid, UserIsAdmin, UserIsAdmin_Readable])
+
+![image_invoking_saved_query_230327](https://user-images.githubusercontent.com/53878381/227981546-dcf26429-3434-48ed-b653-19c14f96f826.png)
+Invoking saved query as a function
+
+To be clear, Saved Queries can be complete queries with formatted output that you want to reference or parts of queries that you wish to invoke as functions. They are extremely flexible and powerful.
+
+A large list of case statement transforms, for those interested, can be found on CrowdStrike’s GitHub page [here](https://github.com/CrowdStrike/falcon-query-assets/tree/main/LogScale-and-FLTR/Queries/Falcon-Telemetry/Transforms).
+
 ## Formatting query output with select
 
 In LogScale, using the **select** function is akin to using **table** in Event Search. After you have a fully formed query, and want to organize output into a tabular format, an example is below:
