@@ -429,7 +429,7 @@ If we wanted to do some visualization, we could change our parameters a bit to l
 ![image_final_output_trimmed_230327](https://user-images.githubusercontent.com/53878381/227965823-1e688083-691d-46b7-9bbf-1896a8bf7c2c.png)
 Final output with trimmed CommandLine string.
 
-Based on this data, the use of the flags enc and encodedCommand (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
+Based on this data, the use of the flags _**enc**_ and _**encodedCommand**_ (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
 
 ### Conclusion
 
