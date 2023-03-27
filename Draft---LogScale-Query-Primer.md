@@ -273,3 +273,170 @@ By clicking the paintbrush in the middle left, we can change view, color, and se
 Format pane usage.
 
 When you select a visualization, the format pane will automatically adjust to include all available options. Please pick better colors than I did.
+
+## Using match statements
+
+Using the _**match**_ function can be interchangeable with the _**case**_ function. A good rule of thumb is: if you know the target field you want to transform exists, there are some performance advantages with using _**match**_. An example query using match might look like this:
+
+`#event_simpleName=UserLogon event_platform=Lin`
+`| UserIsAdmin match {`
+    `1 => UserIsAdmin := "True" ;`
+    `0 => UserIsAdmin := "False" ;`
+`}`
+`| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`
+
+Since the field _**UserIsAdmin**_ will always be in the event _**UserLogon**_, using _**match**_ can help improve the performance of large queries.
+
+The format is:
+
+`| targetField match {`
+    `value1 => targetField := "substitution1" ;`
+    `value2 => targetField := "substitution2" ;`
+`}`
+
+## Using regular expression field extractions and matching
+
+Regular expressions are an EXTREMELY powerful search tool and a core capability of LogScale. As mentioned in a previous section, regex can be invoked almost anywhere in LogScale using the query language. Below is a quick example of how to use a regular expression field extraction, combined with a case statement, to evaluate an application version. We’re looking for Chrome versions below 109.5414.
+
+`// Get InstalledApplication events for Google Chrome`
+`#event_simpleName=InstalledApplication AppName="Google Chrome"`
+`// Get latest AppVersion for each system`
+`| groupBy(aid, function=([selectLast([AppVendor, AppName, AppVersion, InstallDate])]))`
+`// Use regex to break AppVersion field into components`
+`| AppVersion = /(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<buildNumber>\d+)\.(?<subBuildNumber>\d+)$/i`
+`// Evaluate builds that need to be patched`
+`| case {`
+    `majorVersion>=110 | needsPatch := "No" ;`
+    `majorVersion>=109 AND buildNumber >= 5414 | needsPatch := "No" ;`
+    `majorVersion<=109 AND buildNumber < 5414 | needsPatch := "Yes" ;`
+    `majorVersion<=108 | needsPatch := "Yes" ;`
+`* }`
+`// Check for needed update  and Organize Output`
+`| needsPatch = "Yes"`
+`| select([aid, InstallDate, needsPatch, AppVendor, AppName, AppVersion, InstallDate])`
+`// Convert timestamp`
+`| InstallDate := InstallDate *1000`
+`| InstallDate := formatTime("%Y-%m-%d", field=InstallDate, locale=en_US, timezone=Z)`
+
+![image_evaluations_with_case_statements_230327](https://user-images.githubusercontent.com/53878381/227963566-f129ceca-e5f5-4a95-a825-f67b6f5374e4.png)
+Evaluations with case statements
+
+By default, when using regular expression extractions, they are strict. Meaning if the data being searched does not match, it will be omitted. A quick example would be:
+
+`#event_simpleName=ProcessRollup2 ImageFileName=/\\(?<fileName>\w{3}\.\w{3}$)/i`
+
+What this looks for is a file with a name that is three characters long and has an extension that is three characters long. If that condition is not matched, data is not returned:
+
+![image_exclusionary_regex_230327](https://user-images.githubusercontent.com/53878381/227963907-9a7b62b0-6ca8-4f76-b505-6de37644671e.png)
+Exclusionary regex
+
+We can also use non-strict field extractions like so:
+
+`#event_simpleName=ProcessRollup2 ImageFileName=/\\(?<fileName>\w+\.\w+$)/i`
+`| regex("(?<fourLetterFileName>^\w{4})\.exe", field=fileName, strict=false)`
+`| groupBy([fileName, fourLetterFileName])`
+
+The above looks for file names that contain four characters. If that does not match, that field is left as null.
+
+![image_non_exclusionary_regex_230327](https://user-images.githubusercontent.com/53878381/227964207-7f45b120-44da-4481-bd4e-54ba9e996214.png)
+Non-exclusionary regex
+
+# Query Building 101
+
+Now that we have documented some useful capabilities, let’s go over the basics of building a query.
+
+First rule, if you can start you query using any field that is tagged (demarcated with a pound sign), do it! This allows LogScale to efficiently and ruthlessly discard large swaths of events that you are not interested in. The field used most often is _**#event_simpleName**_.
+
+In the example below, we’ll look for any PowerShell execution on a Windows system that includes flags for an encoded command line and is being run by the system user.
+
+Okay, so the first step is we need all Windows process execution events. The easiest and quickest way to get all those events and narrow the dataset is as follows:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+
+Next, we’ll look for all PowerShell executions:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\powershell(_ise)?.exe/i`
+
+In this instance, we're using a regex function on the field _**ImageFileName**_ to look for the strings _**powershell.exe**_ or _**powershell_ise.exe**_. The letter _**i**_ outside of the trailing forward slash indicates that it should ignore case sensitivity.
+
+Now, we want to find command line flags that are indicative of an encoded command being run. Since there are a few options, we’ll use regex to account for the different permutations of the target flag.
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-e(nc|ncodedcommand|ncoded)?\s+/i`
+
+We need to capture the following flags (no pun intended):
+
+* -e
+* -enc
+* -encodedcommand
+* -encoded
+
+Using regex, we can make a single statement that accounts for all of these.
+
+If we wanted to get really fancy, we could pair this regex search with a string extraction to put the encoded command flag that was used in its own field. As an example:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+
+This performs the same search previously used, however, it now stores the flag value in a field named _**encodedFlagUsed**_.
+
+Per our search requirements, next is making sure this is being run by the system user:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+`| UserSid="S-1-5-18"`
+
+Finally, we will organize the output using groupBy to look for the least common command line variations and put them in ascending order of that count:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+`| UserSid="S-1-5-18"`
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
+`| sort(executionCount, order=asc)`
+
+Note, if you wanted to expand this to all users — not just the system user — you could delete or comment out the fourth line in the query like so:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+`// | UserSid="S-1-5-18"`
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
+`| sort(executionCount, order=asc)`
+
+You could also add a threshold, if desired with the test command:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win`
+`| ImageFileName=/\\powershell(_ise)?\.exe/i`
+`| CommandLine=/\-(?<encodedFlagUsed>e(nc|ncodedcommand|ncoded)?)\s+/i`
+`//| UserSid="S-1-5-18"`
+`| groupBy([encodedFlagUsed, CommandLine], function=(count(aid, as=executionCount)))`
+`| test(executionCount < 10)`
+`| sort(executionCount, order=asc)`
+
+We could trim the _**CommandLine**_ string using _**format**_ to only include the first 100 characters to make things more readable. We would add this before our final aggregation:
+
+`| format("%,.100s", field=CommandLine, as=CommandLine)`
+
+And now we have a complete query!
+
+If we wanted to do some visualization, we could change our parameters a bit to look for outliers:
+
+![image_final_output_trimmed_230327](https://user-images.githubusercontent.com/53878381/227965823-1e688083-691d-46b7-9bbf-1896a8bf7c2c.png)
+Final output with trimmed CommandLine string.
+
+Based on this data, the use of the flags enc and encodedCommand (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
+
+### Conclusion
+
+Okay, so that's a pretty solid foundation. You can play around with the queries and concepts above as you're starting on your LogScale journey. Next week, we'll publish Part II of "The Basics" and include a few additional advanced concepts.
+
+As always, happy hunting!
+
+
+
+
