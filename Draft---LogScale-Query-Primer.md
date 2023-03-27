@@ -86,7 +86,7 @@ Converting time
 
 **Important**: as you can see highlighted above, LogScale will automatically convert displayed timestamps to match your browsers default timezone. This default can be changed in your LogScale profile or you can change it ad hoc by using the dropdown selector. All timestamps are stored in UTC.
 
-# Using the assignment operator
+## Using the assignment operator
 
 A very handy capability in LogScale is the use of the assignment operator. That’s this thing…
 
