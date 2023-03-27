@@ -142,8 +142,8 @@ You’re free to include field extractions in-line as well. Example:
 On occasion, you may want to leverage case statements to complete string substitutions within given fields. While there are several ways to accomplish this in LogScale, easiest and most common ways is below:
 
 `| case {`  <br/>
-`UserIsAdmin=1 | UserIsAdmin := "True" ;`  <br/>
-`UserIsAdmin=0 | UserIsAdmin := "False" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`UserIsAdmin=1 | UserIsAdmin := "True" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`UserIsAdmin=0 | UserIsAdmin := "False" ;`  <br/>
 `* }`  <br/>
 
 This is what we call a _destructive_ case statement. The statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it overwrites it with the string “True.” If the value of that field is “0,” it overwrites that value with “False.”
@@ -151,8 +151,8 @@ This is what we call a _destructive_ case statement. The statement looks at the 
 Non-destructive case statements can also be used:
 
 `| case {`  <br/>
-`UserIsAdmin=1 | UserIsAdmin_Readable := "True" ;`  <br/>
-`UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`UserIsAdmin=1 | UserIsAdmin_Readable := "True" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`UserIsAdmin=0 | UserIsAdmin_Readable := "False" ;`  <br/>
 `* }`  <br/>
 
 Now, the statement looks at the field `UserIsAdmin` and, if the value of that field is “1,” it sets the value of a new string `UserIsAdmin_Readable` to “True.” If the value of that field is “0,” it sets the value of the new string `UserIsAdmin_Readable` to “False.”
@@ -319,8 +319,8 @@ Using the `match` function can be interchangeable with the `case` function. A go
 
 `#event_simpleName=UserLogon event_platform=Lin`  <br/>
 `| UserIsAdmin match {`  <br/>
-     `1 => UserIsAdmin := "True" ;`  <br/>
-     `0 => UserIsAdmin := "False" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`1 => UserIsAdmin := "True" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`0 => UserIsAdmin := "False" ;`  <br/>
 `}`  <br/>
 `| select([@timestamp, UserName, UID, LogonType, UserIsAdmin])`  <br/>
 
@@ -329,8 +329,8 @@ Since the field `UserIsAdmin` will always be in the event `UserLogon`, using `ma
 The format is:
 
 `| targetField match {`  <br/>
-`value1 => targetField := "substitution1" ;`  <br/>
-`value2 => targetField := "substitution2" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`value1 => targetField := "substitution1" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`value2 => targetField := "substitution2" ;`  <br/>
 `}`  <br/>
 
 ## Using regular expression field extractions and matching
@@ -345,10 +345,10 @@ Regular expressions are an EXTREMELY powerful search tool and a core capability 
 `| AppVersion = /(?<majorVersion>\d+)\.(?<minorVersion>\d+)\.(?<buildNumber>\d+)\.(?<subBuildNumber>\d+)$/i`  <br/>
 `// Evaluate builds that need to be patched`  <br/>
 `| case {`  <br/>
-    `majorVersion>=110 | needsPatch := "No" ;`  <br/>
-    `majorVersion>=109 AND buildNumber >= 5414 | needsPatch := "No" ;`  <br/>
-    `majorVersion<=109 AND buildNumber < 5414 | needsPatch := "Yes" ;`  <br/>
-    `majorVersion<=108 | needsPatch := "Yes" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`majorVersion>=110 | needsPatch := "No" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`majorVersion>=109 AND buildNumber >= 5414 | needsPatch := "No" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`majorVersion<=109 AND buildNumber < 5414 | needsPatch := "Yes" ;`  <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`majorVersion<=108 | needsPatch := "Yes" ;`  <br/>
 `* }`  <br/>
 `// Check for needed update  and Organize Output`  <br/>
 `| needsPatch = "Yes"`  <br/>
