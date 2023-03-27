@@ -47,10 +47,88 @@ The tab-to-complete feature works automatically as you start typing in LogScale.
 ![image_tab_to_complete_syntax_230327](https://user-images.githubusercontent.com/53878381/227954629-78a16281-f82f-4dfd-9705-b107fde2e6b6.png)
 Tab to complete syntax
 
+## Adding comments in query syntax
+Adding comments to query syntax in-line is extremely useful and simple. Comments can be created by typing two forward slashes ( // ) in the LogScale search query bar. The comment will highlight in green. You can add as many comments as you’d like as you search. Here is a quick example:
 
+`// Get all ProcessRollup2 events`
+`#event_simpleName=ProcessRollup2`
+`// Search for system User SID`
+`| UserSid="S-1-5-18"`
+`// Count total executions`
+`| count(aid, as=totalExecutions)`
 
+![image_commented_query_230327](https://user-images.githubusercontent.com/53878381/227955422-62165cc6-854b-4a88-9aee-312d38f491d9.png)
+Example of commented query
 
+Adding comments to your syntax is a great way to facilitate knowledge transfer and make query triage much easier.
 
+## Handling timestamps
+One very important thing to note is that LogScale functions expect epoch timestamps that include milliseconds and DO NOT account for them with a decimal point (ISO-8601). As an example, the following is a valid epoch timestamp in LogScale:
+
+`1674233057235`
+
+An easy rule is: epoch time stamps should have 13 digits and no decimal places. If they have only 10 digits, or contain 10 digits before the decimal point, you can simply multiply the target timestamp field by 1000.
+
+`// Account for microseconds or remove decimal point in timestamp`
+`| myTimeStamp := myTimeStamp * 1000`
+
+Once in the appropriate epoch format, timestamps can be converted using **formatTime** following [the instructions here](https://library.humio.com/falcon-logscale/functions-formattime.html). A quick example would be:
+
+`#event_simpleName=ProcessRollup2`
+`// Convert ProcessStartTime to proper epoch format`
+`| ProcessStartTime := ProcessStartTime * 1000`
+`// Convert epoch Time to Human Time`
+`| HumanTime := formatTime("%Y-%m-%d %H:%M:%S.%L", field=ProcessStartTime, locale=en_US, timezone=Z)`
+`| select([ProcessStartTime, HumanTime, aid, ImageFileName])`
+
+![image_converting_time_230327](https://user-images.githubusercontent.com/53878381/227956019-559fa23e-2d77-4b63-9ff7-694257ced22f.png)
+Converting time
+
+**Important**: as you can see highlighted above, LogScale will automatically convert displayed timestamps to match your browsers default timezone. This default can be changed in your LogScale profile or you can change it ad hoc by using the dropdown selector. All timestamps are stored in UTC.
+
+# Using the assignment operator
+
+A very handy capability in LogScale is the use of the assignment operator. That’s this thing…
+
+`:=`
+
+In Event Search, we would typically use eval in places where the assignment operator is used in LogScale. Here is a quick example:
+
+`| timeDelta := now() - (ProcessStartTime*1000)`
+
+What this says is: assign the value of the field **timeDelta** the product of the current time minus the value or **ProcessStartTime** multiplied by **1000**.
+
+## Simple aggregations using field list shortcuts
+
+You can perform simple aggregations functions with the help of shortcuts located in the fields list on the left side of the screen. As an example, gather all user logon events for macOS:
+
+`#event_simpleName=UserLogon event_platform=Mac`
+
+On the left side of the screen, will be a list of the first 200 fields seen by LogScale. Let’s use the shortcuts — demarcated by three dots — to perform some aggregations. If we wanted to see the top UserName values, we could use the following:
+
+![image_aggregation_shortcuts_230327](https://user-images.githubusercontent.com/53878381/227956593-ccde2a5d-7dfc-4798-9634-1cb3c191fa88.png)
+Aggregation shortcuts
+
+Any of the other available aggregates or shortcuts can be used on the results. Note that if you click an aggregation it auto-searches, however, you can SHIFT+click to append the aggregation to the bottom of any query you already have in the search bar.
+
+## Regular Expressions (regex)
+
+If you love regular expressions, you’re going to really love LogScale. Regular expressions can be invoked almost anywhere by encasing your regex in forward slashes. A quick example might be:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(System32|SysWow64)\\/i`
+
+The following looks for process execution events with an **ImageFileName** field that includes one of the following two values (with case insensitivity enabled): **\System32\** or **\SysWow64\**
+
+A few important things to note:
+
+A starting and trailing wildcard is assumed. You don’t need to add **.*** to the beginning or or the end of your regex. If you want a literal string-beginning or string-ending, you can anchor your regex with a **^** or **$** respectively (e.g. **/^powershell\.exe$/i**).
+
+You can make your regex case insensitive by adding an **i** at the end of the statement outside of the trailing forward slash.
+
+You’re free to include field extractions in-line as well. Example:
+
+`#event_simpleName=ProcessRollup2 event_platform=Win ImageFileName=/\\(?<systemFolder>(System32|SysWow64))\\/i`
+`| groupBy([systemFolder, ImageFileName])`
 
 
 
