@@ -54,12 +54,12 @@ The tab-to-complete feature works automatically as you start typing in LogScale.
 
 Adding comments to query syntax in-line is extremely useful and simple. Comments can be created by typing two forward slashes ( `//` ) in the LogScale search query bar. The comment will highlight in green. You can add as many comments as you’d like as you search. Here is a quick example:
 
-// Get all ProcessRollup2 events
-#event_simpleName=ProcessRollup2
-// Search for system User SID
-| UserSid="S-1-5-18"
-// Count total executions
-| count(aid, as=totalExecutions)
+`// Get all ProcessRollup2 events` <br/>
+`#event_simpleName=ProcessRollup2` <br/>
+`// Search for system User SID` <br/>
+`| UserSid="S-1-5-18"` <br/>
+`// Count total executions` <br/>
+`| count(aid, as=totalExecutions)` <br/>
 
 ![image_commented_query_230327](https://user-images.githubusercontent.com/53878381/227955422-62165cc6-854b-4a88-9aee-312d38f491d9.png)
 <div align="center">Example of commented query</div>
