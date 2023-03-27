@@ -179,7 +179,7 @@ One of the more powerful aggregate functions in LogScale is the use of _**groupB
 `| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
 
 ![image_groupby_aggregation_230327](https://user-images.githubusercontent.com/53878381/227959580-4a0a81ef-1616-4146-a98b-7b89f816bb46.png)
-Use of groupBy aggrgation
+Use of groupBy aggregation
 
 If we were to isolate the _**groupBy**_ statement above to make the clustering a little easier to understand, it would look like this:
 
