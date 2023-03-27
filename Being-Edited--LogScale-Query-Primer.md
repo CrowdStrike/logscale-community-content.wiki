@@ -20,6 +20,7 @@ If you forget, or want to know what other fields are tagged, you can just look i
 
 ![image_tagged_fields_230327](https://user-images.githubusercontent.com/53878381/227951069-053c42ff-d32e-4d7f-9b4d-3872d5f60ddd.png)
 <div align="center">Fields that are tagged</div>
+<br/>
 
 ## Capitalization Matters
 
@@ -31,7 +32,7 @@ It’s a small thing, but as you’re starting with LogScale it could trip you u
 
 ![image_capitalization_230327](https://user-images.githubusercontent.com/53878381/227951813-32d105ec-8678-4210-b938-326f32aff434.png)
 <div align="center">Capitalization matters</div>
-
+<br/>
 
 ## Say goodbye to _decimal and _readable
 
@@ -47,6 +48,7 @@ The tab-to-complete feature works automatically as you start typing in LogScale.
 
 ![image_tab_to_complete_syntax_230327](https://user-images.githubusercontent.com/53878381/227954629-78a16281-f82f-4dfd-9705-b107fde2e6b6.png)
 <div align="center">Tab to complete syntax</div>
+<br/>
 
 ## Adding comments in query syntax
 
@@ -61,8 +63,7 @@ Adding comments to query syntax in-line is extremely useful and simple. Comments
 
 ![image_commented_query_230327](https://user-images.githubusercontent.com/53878381/227955422-62165cc6-854b-4a88-9aee-312d38f491d9.png)
 <div align="center">Example of commented query</div>
-
-
+<br/>
 
 Adding comments to your syntax is a great way to facilitate knowledge transfer and make query triage much easier.
 
@@ -87,8 +88,7 @@ Once in the appropriate epoch format, timestamps can be converted using `formatT
 
 ![image_converting_time_230327](https://user-images.githubusercontent.com/53878381/227956019-559fa23e-2d77-4b63-9ff7-694257ced22f.png)
 <div align="center">Converting time</div>
-
-
+<br/>
 
 **Important**: as you can see highlighted above, LogScale will automatically convert displayed timestamps to match your browsers default timezone. This default can be changed in your LogScale profile or you can change it ad hoc by using the dropdown selector. All timestamps are stored in UTC.
 
@@ -114,7 +114,7 @@ On the left side of the screen, will be a list of the first 200 fields seen by L
 
 ![image_aggregation_shortcuts_230327](https://user-images.githubusercontent.com/53878381/227956593-ccde2a5d-7dfc-4798-9634-1cb3c191fa88.png)
 <div align="center">Aggregation shortcuts</div>
-
+<br/>
 
 Any of the other available aggregates or shortcuts can be used on the results. Note that if you click an aggregation it auto-searches, however, you can SHIFT+click to append the aggregation to the bottom of any query you already have in the search bar.
 
@@ -159,7 +159,7 @@ Now, the statement looks at the field `UserIsAdmin` and, if the value of that fi
 
 ![image_non_destructive_case_230327](https://user-images.githubusercontent.com/53878381/227958074-647f84ff-a53a-4946-ab80-37eae0e53b09.png)
 <div align="center">Non-destructive case statement</div>
-
+<br/>
 
 A large list of case statement transforms, for those interested, can be found on CrowdStrike’s GitHub page [here](https://github.com/CrowdStrike/falcon-query-assets/tree/main/LogScale-and-FLTR/Queries/Falcon-Telemetry/Transforms).
 
@@ -171,6 +171,7 @@ We will run that case statement by itself and save it as a “Saved Query” wit
 
 ![image_saving_case_statement_query_230327](https://user-images.githubusercontent.com/53878381/227981022-e303aa4f-eaaa-4075-8a46-b2a0b6b0945e.png)
 <div align="center">Saving case statement query</div>
+<br/>
 
 We can then invoke it in line:
 
@@ -198,7 +199,7 @@ In LogScale, using the ``select`` function is akin to using `table` in Event Sea
 
 ![image_output_select_aggregaation_230327](https://user-images.githubusercontent.com/53878381/227958811-1769c6df-a1f6-47f4-98df-be71ff966a6d.png)
 <div align="center">Output of select aggregation</div>
-
+<br/>
 
 The function `table` still exists in LogScale, however, `select` is more efficient.
 
@@ -211,6 +212,7 @@ One of the more powerful aggregate functions in LogScale is the use of `groupBy`
 
 ![image_groupby_aggregation_230327](https://user-images.githubusercontent.com/53878381/227959580-4a0a81ef-1616-4146-a98b-7b89f816bb46.png)
 <div align="center">Use of groupBy aggregation</div>
+<br/>
 
 If we were to isolate the `groupBy` statement above to make the clustering a little easier to understand, it would look like this:
 
@@ -255,7 +257,7 @@ As you can see, there is now an editable text box that will modify the search. I
 
 ![image_dynamic_search_box_230327](https://user-images.githubusercontent.com/53878381/227960750-eb4f2c7d-7f8c-42d6-9eed-7f4575389738.png)
 <div align="center">Dynamic search box with entry</div>
-
+<br/>
 
 Multiple dynamic search boxes can be added to queries as desired. The format is:
 
@@ -274,7 +276,7 @@ Selecting the desired widget from the drop down is all that’s required.
 
 ![image_bar_chart_widget_230327](https://user-images.githubusercontent.com/53878381/227961225-5ac6e1b5-92a8-4810-8afe-388972e96773.png)
 <div align="center">Bar chart widget</div>
-
+<br/>
 
 LogScale will only allow you to select compatible widgets.
 
@@ -285,6 +287,7 @@ The desired visualization widget can also be specified in the query itself. As a
 
 ![image_sankey_widget_230327](https://user-images.githubusercontent.com/53878381/227961615-c3188c4a-37cb-49a7-bf83-92e6a9846dc5.png)
 <div align="center">Sankey widget</div>
+<br/>
 
 The “Save” button can be leveraged to add any query or widget to a custom dashboard.
 
@@ -299,12 +302,13 @@ Let’s create a quick pie chart:
 
 ![image_pie_chart_widget_230327](https://user-images.githubusercontent.com/53878381/227962030-fabdb159-075e-4aec-aa07-afac3d576d97.png)
 <div align="center">Pie Chart widget</div>
-
+<br/>
 
 By clicking the paintbrush in the middle left, we can change view, color, and series options for our chart…
 
 ![image_format_pane_usage_230327](https://user-images.githubusercontent.com/53878381/227962320-9afc3801-c547-424f-8180-3d35680c3e96.png)
 <div align="center">Format pane usage</div>
+<br/>
 
 When you select a visualization, the format pane will automatically adjust to include all available options. Please pick better colors than I did.
 
@@ -354,7 +358,7 @@ Regular expressions are an EXTREMELY powerful search tool and a core capability 
 
 ![image_evaluations_with_case_statements_230327](https://user-images.githubusercontent.com/53878381/227963566-f129ceca-e5f5-4a95-a825-f67b6f5374e4.png)
 <div align="center">Evaluations with case statements</div>
-
+<br/>
 
 By default, when using regular expression extractions, they are strict. Meaning if the data being searched does not match, it will be omitted. A quick example would be:
 
@@ -364,7 +368,7 @@ What this looks for is a file with a name that is three characters long and has 
 
 ![image_exclusionary_regex_230327](https://user-images.githubusercontent.com/53878381/227963907-9a7b62b0-6ca8-4f76-b505-6de37644671e.png)
 <div align="center">Exclusionary regex</div>
-
+<br/>
 
 We can also use non-strict field extractions like so:
 
@@ -376,6 +380,7 @@ The above looks for file names that contain four characters. If that does not ma
 
 ![image_non_exclusionary_regex_230327](https://user-images.githubusercontent.com/53878381/227964207-7f45b120-44da-4481-bd4e-54ba9e996214.png)
 <div align="center">Non-exclusionary regex</div>
+<br/>
 
 # Query Building 101
 
@@ -464,7 +469,7 @@ If we wanted to do some visualization, we could change our parameters a bit to l
 
 ![image_final_output_trimmed_230327](https://user-images.githubusercontent.com/53878381/227965823-1e688083-691d-46b7-9bbf-1896a8bf7c2c.png)
 <div align="center">Final output with trimmed CommandLine string</div>
-
+<br/>
 
 Based on this data, the use of the flags `enc` and `encodedCommand` (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
 
