@@ -32,7 +32,20 @@ It’s a small thing, but as you’re starting with LogScale it could trip you u
 ![image_capitalization_230327](https://user-images.githubusercontent.com/53878381/227951813-32d105ec-8678-4210-b938-326f32aff434.png)
 Capitalization matters
 
+## Say goodbye to _decimal and _readable
 
+When viewing Falcon data in Event Search, many fields end with the string **_decimal** and **_readable**. Examples would be **ProcessStartTime_decimal**, **TargetProcessId_decimal**, **UserSid_readable**, etc. Did you know that the sensor doesn’t actually send this data? It was a design decision made over 10 years ago. These strings are appended to the target field after the event reaches the CrowdStrike Security Cloud. In an attempt to fend off carpal tunnel, and keep things tidy, we do away with these now-extraneous bits in LTR. If you have searches that include **_decimal** or **_readable** field names in Event Search, you can just omit those dangling modifiers when using LogScale.
+
+`#event_simpleName=ProcessRollup2 UserSid="S-1-5-18" TargetProcessId=8619187594`
+
+## Tab to complete syntax
+
+One of my favorite features in LogScale is the ability to use tab-to-complete when invoking query functions. There are hundreds of query functions available to you. They are [documented here](https://library.humio.com/falcon-logscale/syntax.html).
+
+The tab-to-complete feature works automatically as you start typing in LogScale. When you see what you want, you can use the arrow keys and tab to leverage autocomplete.
+
+![image_tab_to_complete_syntax_230327](https://user-images.githubusercontent.com/53878381/227954629-78a16281-f82f-4dfd-9705-b107fde2e6b6.png)
+Tab to complete syntax
 
 
 
