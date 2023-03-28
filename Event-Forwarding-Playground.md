@@ -34,9 +34,9 @@ The playground follows the following workflow when running and configured for Ev
 
    `cd logscale-community-content/Config-Samples/EventForwarding-Playground`
 
-3. Rename the desired docker-compose file based on which Kafka Connect plugin you want to play with
+3. Follow the steps to download and build the Kafka Connect sink for HEC here - https://github.com/humio/kafka-connect-hec-sink. After being built copy the jar file to the data/connect-jars directory
 
-   `mv docker-compose-splunk.yml docker-compose.yml`
+   `cp  target/kafka-connect-hec-sink-1.0-SNAPSHOT-jar-with-dependencies.jar logscale-community-content/Config-Samples/EventForwarding-Playground/data/connect-jars/.`
 
 4. Start the playground
 
@@ -128,18 +128,16 @@ Are forwarded through: NewEventForwarder
 
 ```
 curl -s http://localhost:8083/connectors -X POST -H "Content-Type: application/json" -d '{
-  "name": "kafka-connect-splunk",
+  "name": "kafka-connect-hec",
   "config": {
-    "name": "kafka-connect-splunk",
-    "connector.class": "com.splunk.kafka.connect.SplunkSinkConnector",
+    "name": "kafka-connect-hec",
+    "connector.class": "com.humio.connect.hec.HECSinkConnector",
     "tasks.max": "3",
     "topics": "eventForward",
-    "splunk.indexes": "main",
-    "splunk.hec.uri": "http://humio:8080",
-    "splunk.hec.ssl.validate.certs": "false",
-    "splunk.hec.raw": "true",
-    "splunk.hec.ack.enabled": "false",
-    "splunk.hec.token": "[REPO2 INGEST TOKEN]",
+    "humio.hec.buffer_size" : 1,
+    "humio.repo": "Repo2",
+    "humio.hec.url": "http://humio:8080/api/v1/ingest/hec",
+    "humio.hec.ingest_token": "[REPO2 INGEST TOKEN]",
     "value.converter": "org.apache.kafka.connect.json.JsonConverter",
     "key.converter": "org.apache.kafka.connect.storage.StringConverter",
     "key.converter.schemas.enable": "false",
