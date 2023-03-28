@@ -112,7 +112,7 @@ Are forwarded through: NewEventForwarder
 
    From the same shell connection in Step 7 issue the following command
 
-	`/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic eventForward2 --from-beginning`
+	`/bin/kafka-console-consumer --bootstrap-server localhost:9092 --topic forwardedEvents --from-beginning`
 
    You should see 1 Event, the one with "type=forward"
 
@@ -133,7 +133,7 @@ curl -s http://localhost:8083/connectors -X POST -H "Content-Type: application/j
     "name": "kafka-connect-hec",
     "connector.class": "com.humio.connect.hec.HECSinkConnector",
     "tasks.max": "3",
-    "topics": "eventForward",
+    "topics": "forwardedEvents",
     "humio.hec.buffer_size" : 1,
     "humio.repo": "Repo2",
     "humio.hec.url": "http://humio:8080/api/v1/ingest/hec",
