@@ -20,7 +20,6 @@ If you forget, or want to know what other fields are tagged, you can just look i
 
 ![image_tagged_fields_230327](https://user-images.githubusercontent.com/53878381/227951069-053c42ff-d32e-4d7f-9b4d-3872d5f60ddd.png)
 <div align="center">Fields that are tagged</div>
-<br/>
 
 ## Capitalization Matters
 
@@ -32,7 +31,6 @@ It’s a small thing, but as you’re starting with LogScale it could trip you u
 
 ![image_capitalization_230327](https://user-images.githubusercontent.com/53878381/227951813-32d105ec-8678-4210-b938-326f32aff434.png)
 <div align="center">Capitalization matters</div>
-<br/>
 
 ## Say goodbye to _decimal and _readable
 
