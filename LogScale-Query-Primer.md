@@ -325,7 +325,7 @@ Since the field `UserIsAdmin` will always be in the event `UserLogon`, using `ma
 The format is:
 
 ```
-| targetField match {`  <br/>
+| targetField match {
     value1 => targetField := "substitution1" ;
     value2 => targetField := "substitution2" ;
   }
