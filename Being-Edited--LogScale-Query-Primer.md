@@ -12,14 +12,13 @@ Onward.
 
 ## Watch out for the hashtag on #event_simpleName and #cid
 
-This is a very minor thing, but definitely something to be cognizant of. LogScale has the ability to apply “tags" to fields. In doing so, it allows LogScale to quickly and efficiently organize, include, or exclude large collections of events as you search. The application of tags to raw telemetry is all done for you transparently when dealing with Falcon LTR data by the parser. The reason we’re mentioning it is: two very important fields, `event_simpleName` and `cid`, are _tagged_ in LogScale. Because of this, when you specify an `event_simpleName` or `cid` value in your LogScale syntax, you need to put a # (hash or pound) in front of that field. That’s it.
+This is a very minor thing, but definitely something to be cognizant of. LogScale has the ability to apply "tags" to fields. In doing so, it allows LogScale to quickly and efficiently organize, include, or exclude large collections of events as you search. The application of tags to raw telemetry is all done for you transparently when dealing with Falcon LTR data by the parser. The reason we’re mentioning it is: two very important fields, `event_simpleName` and `cid`, are _tagged_ in LogScale. Because of this, when you specify an `event_simpleName` or `cid` value in your LogScale syntax, you need to put a # (hash or pound) in front of that field. That’s it.
 
 `#event_simpleName=ProcessRollup2 #cid=123456789012345678901234`
 
 If you forget, or want to know what other fields are tagged, you can just look in the LogScale sidebar:
 
 ![image_tagged_fields_230327](https://user-images.githubusercontent.com/53878381/227951069-053c42ff-d32e-4d7f-9b4d-3872d5f60ddd.png)
-<div align="center">Fields that are tagged</div>
 
 ## Capitalization Matters
 
@@ -214,25 +213,19 @@ One of the more powerful aggregate functions in LogScale is the use of `groupBy`
 
 If we were to isolate the `groupBy` statement above to make the clustering a little easier to understand, it would look like this:
 
-```
-| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))
-```
+`| groupBy(SHA256HashData, function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
 
 Note the use of the square brackets after invoking `function`. This is because we want to use multiple aggregations in this `groupBy`.
 
 If you wanted to `groupBy` multiple fields, you would also use square brackets. As an example:
 
-```
-| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))
-```
+`| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect(CommandLine)]))`
 
 Note the first two fields specified immediately after `groupBy`.
 
 The same principle would be applied if we wanted to collect multiple fields.
 
-```
-| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect([CommandLine, UserSid])]))
-```
+`| groupBy([SHA256HashData, FileName], function=([count(aid, distinct=true, as=uniqueEndpoints), count(aid, as=totalExecutions), collect([CommandLine, UserSid])]))`
 
 Note how:
 
@@ -492,11 +485,171 @@ If we wanted to do some visualization, we could change our parameters a bit to l
 
 Based on this data, the use of the flags `enc` and `encodedCommand` (with that spelling) are not common in my environment. A hunting query, scheduled alert, or Custom IOA could be beneficial.
 
-### Conclusion
+# Adding hyperlinks to search output
 
-Okay, so that's a pretty solid foundation. You can play around with the queries and concepts above as you're starting on your LogScale journey. Next week, we'll publish Part II of "The Basics" and include a few additional advanced concepts.
+When creating dashboards or saved searches, the ability to create hyperlinks using fields from the search results can come in handy. For this, we’ll use the function `format`. As an example, let’s say we want to: search for executable files written to a system’s "Downloads" folder, create a list, and include a hyperlink to VirusTotal and Hybrid Analysis.
 
-As always, happy hunting!
+First, let’s get the data we need and do some simple regex extractions:
+
+```
+#event_simpleName=PeFileWritten
+| TargetFileName=/\\Downloads\\/
+| TargetFileName=/(?<FilePath>.+\\)(?<FileName>.+$)/i
+```
+
+Now, we’ll use our `format` command to create hyperlinks and organize with `groupBy`:
+
+```
+#event_simpleName=PeFileWritten
+| TargetFileName=/\\Downloads\\/
+| TargetFileName=/(?<FilePath>.+\\)(?<FileName>.+$)/i
+// Virus Total
+| format("[Virus Total](https://www.virustotal.com/gui/file/%s)", field=[SHA256HashData], as="VT")
+// Hybrid Analysis
+| format("[Hybrid Analysis](https://www.hybrid-analysis.com/search?query=%s)", field=[SHA256HashData], as="HA")
+| groupBy([aid, FileName], function=collect([FileName, FilePath, VT, HA]))
+```
+
+![2023-04-05_11-27-15](https://user-images.githubusercontent.com/113125023/230129021-52b0c86e-d728-4963-aba5-ecb5a01b08cb.png)
+
+If you click the "Virus Total" or "Hybrid Analysis" link, it will direct you to the appropriate website with the correct data included for the given SHA256. 
+
+We can break this down a bit more. What we’re doing is, colloquially, called _dorking_. Meaning: the URL format for VirusTotal and Hybrid Analysis is known. If we create a URL, and include some data from our search results, we can hard link to external information. For Hybrid Analysis, the format of the URL is:
+
+`www.hybrid-analysis.com/search?query=SHA256VALUE`
+
+The red section is dynamic, but we have the SHA256 value or the files we’re interested in in our query results. So, using `format`, we can dork, this hyperlink:
+
+`| format("[Hybrid Analysis](https://www.hybrid-analysis.com/search?query=%s)", field=[SHA256HashData], as="HA")`
+
+The text between the braces is what the hyperlink name will be. The text in the "as" statement will be the column title in the aggregate output. You could use this link any time you have a SHA256 value in LogScale. 
+
+You could also, as an example, use an Agent ID value to make a one-click RTR link:
+
+```
+// RTR
+| format("[RTR Link](https://falcon.crowdstrike.com/
+activity/real-time-response/console?start=hosts&aid=%s=f)", field=[aid], as="RTR")
+```
+
+Clicking this link, will initiate an RTR session for the aid associated with the event.
+
+![2023-04-05_11-32-08](https://user-images.githubusercontent.com/113125023/230130235-05f04155-d05c-4564-b01e-46bcf189c2b6.png)
+
+If you have other third-party or internal tooling or resources, make sure to check if the associated URLs are standardized and _dorkable_.
+
+# Helpful Query Examples
+
+## Trim Field String Length 
+
+Trim a field to be shorter. Only show the first 50 characters of the field `CommandLine`:
+
+```
+#event_simpleName=ProcessRollup2
+| format("%,.50s", field=CommandLine, as=shortCmdLine)
+| select([shortCmdLine, CommandLine])
+```
+
+## Format a number to two decimal places:
+
+Calculate the average password age, in days, of Admin and Standard user accounts and then round those values to a whole number: 
+
+```
+#event_simpleName=UserLogon
+| groupBy(UserIsAdmin, function=(avg(PasswordLastSet, as=avgPswdAge)))
+| AvgPaswdAgeDays := now() - (avgPswdAge*1000)
+| AvgPaswdAgeDays := AvgPaswdAgeDays/1000/60/60/24
+| format("%,.0f",field=["AvgPaswdAgeDays"], as="PasswordLastSetDaysRounded")
+```
+
+## Set a default field value
+
+Set a default field value. Similar to `fillnull` in Splunk. If the field `GrandParentBaseFilename` is blank, set it to the value "Unknown."
+
+```
+#event_simpleName=ProcessRollup2
+| default(field=GrandParentBaseFileName, value="Unknown")
+| select([GrandParentBaseFileName, ParentBaseFileName, ImageFileName])
+```
+
+## Use test to do field evaluations
+
+Similar to `where` in Splunk, check one field value against another. In this example, see if a username has completed more than 25 logons in a given search window:
+
+```
+#event_simpleName=UserLogon
+| groupBy(UserName, function=(count(aid, as=totalLogons)))
+| test(totalLogons > 25)
+```
+
+## Place longitude and latitude on a world map
+
+Using a built-in geoip database and the function `worldmap` to map all SSH connections.
+
+```
+#event_simpleName=UserLogon event_platform=Lin LogonType="10"
+| !cidr(RemoteAddressIP4, subnet=["224.0.0.0/4", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/32", "169.254.0.0/16", "0.0.0.0/32"])
+| ipLocation(RemoteAddressIP4)
+| worldMap(lat=RemoteAddressIP4.lat, lon=RemoteAddressIP4.lon, magnitude=count(RemoteAddressIP4))
+```
+
+## Omit RFC-1819 addresses from search result
+
+Omit internal IP addresses when keying in on remote IP addresses. 
+
+```
+#event_simpleName=UserLogon 
+| !cidr(RemoteAddressIP4, subnet=["224.0.0.0/4", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/32", "169.254.0.0/16", "0.0.0.0/32"])
+```
+
+## Create concatenated, formatted fields
+
+Create a process lineage one-liner that includes grandparent, parent, and target processes using `format`:
+
+```
+#event_simpleName=ProcessRollup2
+| default(field=GrandParentBaseFileName, value="Unknown")
+| format(format="%s > %s > %s", field=[GrandParentBaseFileName,  ParentBaseFileName, FileName], as="processLineage")
+| select([aid, TargetProcessId, processLineage])
+```
+
+## Query field for multiple values with in
+
+Query a single field for multiple values using the `in` function. 
+
+```
+#event_simpleName=UserLogon
+| in(LogonType, values=["2","10"])
+| select([@timestmap, UserSid, UserName, LogonType, ClientComputerName])
+```
+
+## Concatenate two fields into a new, single field
+
+Take the fields `UID` and `UserSid` and make them a new field named `userIdentifier`.
+
+```
+#event_simpleName=ProcessRollup2
+| concat([UID, UserSid], as="userIdentifier")
+| select([@timestamp, aid, userIdentifier, ImageFileName])
+```
+
+## Use match to query a lookup table
+
+Note that the specified lookup table must exist under "Files." In this instance, we’ll check for common ports and create a new field with their associated protocol.
+
+```
+#event_simpleName=NetworkListenIP4
+| match(file="service-names-port-numbers.csv", field=LocalPort, include=ServiceName, ignoreCase=true, strict=false)
+| select([@timestamp, aid, LocalPort, ServiceName, RemoteAddressIP4])
+```
+
+## Convert decimal values to hexadecimal values
+
+```
+#event_simpleName=UserLogonFailed2 event_platform=Win
+| SubStatus_hex := format(field=SubStatus, "0x%X")
+| select([@timestamp, aid, UserName, LogonType, SubStatus, SubStatus_hex])
+```
 
 
 
