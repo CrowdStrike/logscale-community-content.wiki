@@ -87,3 +87,34 @@ https://library.humio.com/
 | ipLocation(aip)
 | worldMap(ip=aip, magnitude=count(aid))
 ```
+
+## Search for IP IOCs across a data set.
+
+```
+// Ignore RFC1918-ish IP address on the "src_ip" field. 
+!cidr(src_ip, subnet=["224.0.0.0/4", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "0.0.0.0/32"])
+// Perform the lookup. The strict option only returns matches. 
+| ioc:lookup(src_ip, type=ip_address, confidenceThreshold=unverified, strict=true) ;
+```
+
+## Search for domain IOCs across a data set.
+
+```
+// Ensure the domain name has a . somewhere.
+DomainName=/\./
+// Ignore certain domain types.
+| DomainName!=/(\.local?.$|\.arpa?.$|_|\.localmachine$)/i
+// Put everything in lowecase.
+| DomainName:=lower(DomainName)
+// Look for IOCs in DNS. The strict option only returns matches. 
+| ioc:lookup(field=DomainName, type=domain, confidenceThreshold=unverified, strict=true)
+```
+
+## Search for URL IOCs across a data set.
+
+```
+// Ensure it's all lowercase. 
+url:=lower(url)
+// Perform a lookup on the URL. The strict option only returns matches. 
+| ioc:lookup(field=url, type=url, confidenceThreshold=unverified, strict=true)
+```
