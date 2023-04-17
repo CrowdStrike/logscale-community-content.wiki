@@ -20,7 +20,43 @@ If you forget, or want to know what other fields are tagged, you can just look i
 
 ![image_tagged_fields_230327](https://user-images.githubusercontent.com/53878381/227951069-053c42ff-d32e-4d7f-9b4d-3872d5f60ddd.png)
 
-## Capitalization Matters
+## The importance of using tags in queries
+
+Tags are extremely important when using queries, especially at scale. The tag tells LogScale where to search for the data. Think of it as a pointer saying "check these particular buckets of data". A blog describing this [can be found here](https://www.crowdstrike.com/blog/what-makes-crowdstrike-falcon-logscale-so-fast/). The more specific the tag, the more optimized the search will be. The "efficiency" of the query can be measured by looking at the `Work:` value at the bottom of the query. It's scored like golf where lower numbers are better. 
+
+Let's look at an example. In the following queries, we're looking for events that map an `aid` to a `ComputerName`. These events have multiple tags associated with them, primarily `#kind` and `#event_simpleName`. The `#kind` tag has two values: `Primary` and `Secondary`. Basically every Falcon event will be a `Primary` or `Secondary` data type. With `#kind`, we're dealing with extremely large "buckets" of data. On the other hand, `#event_simpleName` is extremely specific to certain data types. 
+
+Using the larger "bucket" of `#kind` events:
+
+```
+// This is our tag.
+#kind=Secondary
+// This is a filter within that tag looking for a specific data type.
+| SecondaryEventType=aidmaster
+// Group the results by aid and show the last ComputerName value for each.
+| groupBy(aid, function=selectLast(ComputerName), limit=max)
+```
+
+Net result on that query? **124K work units**. Remember that we're digging through extremely large buckets of data using that tag.
+
+Let's try another version of that query. Instead of using the broad `#kind=Secondary` tag, we're going to narrow this down to two extremely specific tags: `#event_simpleName=AgentOnline` OR `#event_simpleName=HostnameChanged`. 
+
+```
+// Look at these extremely specific event types that have similar data. 
+#event_simpleName=AgentOnline OR #event_simpleName=HostnameChanged
+// Group the results by aid and show the last ComputerName value for each.
+| groupBy(aid, function=selectLast(ComputerName), limit=max)
+```
+
+The result? Only **4K work units**, versus the previous 124K work units. That's a 31x reduction in the amount of resources used by the query.
+
+Moral of the story:
+
+1. Always use tags. 
+2. The more specific the tag, the more optimized the query will likely be. 
+3. Pay attention to the work units at the bottom. Lower is better. 
+
+## Capitalization matters
 
 LogScale is case sensitive when specifying fields and values. In a later section, we’ll cover how to override this with regex, for now just know that you will want to pay attention to the capitalization of commonly used fields like `event_platform`.
 
