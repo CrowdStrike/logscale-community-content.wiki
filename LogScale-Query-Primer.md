@@ -37,7 +37,7 @@ Using the larger "bucket" of `#kind` events:
 | groupBy(aid, function=selectLast(ComputerName), limit=max)
 ```
 
-Net result on that query? **124K work units**. Remember that we're digging through extremely large buckets of data using that tag.
+Net result on that query? **124K work units**. Remember that we're digging through extremely large buckets of data with the `#kind` tag. 
 
 Let's try another version of that query. Instead of using the broad `#kind=Secondary` tag, we're going to narrow this down to two extremely specific tags: `#event_simpleName=AgentOnline` OR `#event_simpleName=HostnameChanged`. 
 
