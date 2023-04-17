@@ -48,7 +48,7 @@ Let's try another version of that query. Instead of using the broad `#kind=Secon
 | groupBy(aid, function=selectLast(ComputerName), limit=max)
 ```
 
-The result? Only **4K work units**, versus the previous 124K work units. That's a 31x reduction in the amount of resources used by the query.
+The result? Only **4K work units**, versus the previous 124K work units. That's a 31x reduction in the amount of resources used by the query. This can translate to a ton of time savings when you're dealing with extremely large data sets. 
 
 Moral of the story:
 
