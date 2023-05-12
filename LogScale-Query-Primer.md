@@ -62,6 +62,16 @@ LogScale is case sensitive when specifying fields and values. In a later section
 
 `event_platform=Lin`
 
+You can make the search case-insensitive by using `i` at the end of the query. For example:
+
+```
+// This is case-sensitive.
+event_platform=Lin
+
+// This is case-insensitive. 
+event_platform=/Lin/i
+```
+
 It’s a small thing, but as you’re starting with LogScale it could trip you up. Just remember to check capitalization in your searches.
 
 ![image_capitalization_230327](https://user-images.githubusercontent.com/53878381/227951813-32d105ec-8678-4210-b938-326f32aff434.png)
