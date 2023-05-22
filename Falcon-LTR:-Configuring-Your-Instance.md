@@ -65,9 +65,7 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/818ea22c-794e-4475-bdb3-b8e17874c7f8">
 
 5. Click on "All scheduled searches" near the top. This will take you back to the scheduled search list. At this point you'll be waiting 1-2 minutes for the file to generate. Hit refresh after about a minute. The file has been generated once you see "Last triggered: X seconds ago" in the UI.
-> <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/91df38d5-749f-442c-9f26-5db4c688ce45">
-<br>
-> <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/72336909-4fbb-4a60-82fe-141371b78970">
+> <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/91df38d5-749f-442c-9f26-5db4c688ce45"><br><img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/72336909-4fbb-4a60-82fe-141371b78970">
 
 6. :warning: IMPORTANT: you'll need to change the scheduled search back to the original time scheduled. Click on the "Alerts" tab at the top, followed by "Scheduled searches" on the left side. Then click on "FLTR aidmaster Generation" to edit the search. Change the "Search schedule (cron expression)" back to `H */3 * * *` and click "Save scheduled search".
 > <img width="1163" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/2499545e-c465-4567-b9f7-156e87d07ecc">
