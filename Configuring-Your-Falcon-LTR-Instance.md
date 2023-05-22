@@ -4,7 +4,7 @@ This article walks through the steps of configuring your Falcon LTR instance, ak
 
 # Prerequisites
 
-You must be logged in as the organizational owner, or have been given the equivalent level of permissions. This can be determined by clicking on the user icon in the upper-right corner and looking for the text `Organization Owner`. 
+You must be logged in as the organizational owner, or have been promoted to the organizational owner role. This can be determined by clicking on the user icon in the upper-right corner and looking for the text `Organization Owner`. 
 
 > <img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8bb2970c-10b8-4724-b9ed-f5db40da131c">
 
