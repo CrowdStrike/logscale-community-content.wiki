@@ -72,7 +72,11 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 
 # Summary
 
-All done! This will give you access to all of the queries and dashboards for the `crowdstrike/fltr-core` package. These additional packages be installed in the same view depending on your needs and requirements:
+All done! This will give you access to all of the queries and dashboards for the `crowdstrike/fltr-core` package. 
+
+# Additional packages
+
+These additional packages can be installed in the same view depending on your needs and requirements:
 
 * `crowdstrike/fltr-identityprotection`: prebuilt queries and dashboards for CrowdStrike Identity Protection. You'll need an existing subscription for CrowdStrike Identity Protection. 
 * `crowdstrike/fltr-lolbins`: queries based on "8 LOLBins Every Threat Hunter Should Know" by CrowdStrike Falcon OverWatch Elite.
