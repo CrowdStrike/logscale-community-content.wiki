@@ -52,10 +52,10 @@ These are the steps for creating a view of the FLTR data. Users should be operat
 
 These steps walk you through installing the `crowdstrike/fltr-core` package into a view. The package is the "core content" for FLTR. 
 
-1. Click on "Marketplace" under the "Settings" tab. You should already be in the view "Settings" tab from the steps above. 
+1. Click on "Marketplace" under the "Settings" tab. You should already be in the view "Settings" tab from the steps above. This will display a list of available packages. 
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/0cf6ed71-6801-4d15-b799-d5e209e5f245">
 
-2. Click on the `crowdstrike/fltr-core` package from the Marketplace list, followed by "Install package" in the upper-right. This will bring up a window showing the package contents. Click "Install" at the bottom. The package has now been installed. 
+2. Scroll down to `crowdstrike/fltr-core` package in the Marketplace list, click on the package, and then "Install package" in the upper-right. This will bring up a window showing the package contents. Click "Install" at the bottom. The package has now been installed. 
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1e4d8353-0183-46c7-a7ac-650dfbf62e45">
 
 3. Next, click on the "Alerts" tab at the top, followed by "Scheduled searches" on the left side. Then click on "FLTR aidmaster Generation" to edit the search. 
