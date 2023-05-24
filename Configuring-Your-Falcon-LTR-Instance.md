@@ -20,7 +20,7 @@ In the case of FLTR, a repository of your Falcon telemetry data will already be 
 
 These steps walk you through setting the organizational owner as the admin for the FLTR repository.
 
-1. Click on the FLTR repo that was created during provisioning, e.g. "customername".
+1. Click on the FLTR repo that was created during provisioning, e.g. "samplecustomer".
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/14159e6a-701a-4961-9146-0954b39a292e">
 
 2. Click on "Settings", then "Permissions", then "+ Add".
