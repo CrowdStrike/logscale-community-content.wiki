@@ -19,7 +19,6 @@ groupBy([ComputerName, FileName], function=collect(DomainName))
 The results look like this:
 
 <img width="881" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
----
 
 ## Add additional fields to `groupBy` results
 
@@ -374,4 +373,44 @@ createEvents("45.513466,-122.75999,2023-01-31 23:59:45.559,\"Golden-Crowned Spar
 drop(@rawstring)
 ```
 :bird: :bird: 
+
+## Create a stacked bar chart over time
+
+Let's say you've got detection events, and you'd like them (1) grouped by the field `DetectName`, (2) put into buckets representing a single day, and (3) display this as a stacked bar chart over 30 days. There are two ways of doing this. Well, there are actually a bunch of different way, but these two are probably the easiest. 
+
+### Using `timeChart()`
+
+This is probably the easier of the two methods. Let's take the following query:
+
+```
+// Filters for these specific event types. Detection events have specific fields. 
+#event_simpleName!=* OR #streamingApiEvent=Event_DetectionSummaryEvent
+| EventType=Event_ExternalApiEvent
+| ExternalApiType=Event_DetectionSummaryEvent
+// Create a timechart based. Each "bucket" is one day, with a limit of 20 unique DetectName values.
+| timechart(series=DetectName, span=1d, limit=20)
+```
+
+But we wanted a stacked bar chart :). Click on the "paintbrush" icon on the right side. Scroll down to "Interpolation" and change the "Type" to "Step after". Done! 
+
+<img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/d864377d-c9e2-479f-b5dd-e3e13a1d7b66">
+
+### Using `groupBy()` 
+
+This is slightly more involved than the method above, but gives similar results. 
+
+```
+// Filters for these specific event types. Detection events have specific fields. 
+#event_simpleName!=* OR #streamingApiEvent=Event_DetectionSummaryEvent
+| EventType=Event_ExternalApiEvent
+| ExternalApiType=Event_DetectionSummaryEvent
+// Take the @timestamp for each event, convert it into YYYY-MM-DD format, and save it as "dateBucket".
+| dateBucket:=formatTime("%Y-%m-%d", field=@timestamp)
+// Put the results into the bucket for the day, also grouping by "DetectName". 
+| groupBy([dateBucket, DetectName], limit=max)
+```
+
+Select "Bar Chart" for the visualization and "Stacked" for the "Type".
+
+<img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1f90648c-d1fa-4c78-93b4-5ffa98e8d719">
 
