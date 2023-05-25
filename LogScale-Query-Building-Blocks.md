@@ -19,6 +19,7 @@ groupBy([ComputerName, FileName], function=collect(DomainName))
 The results look like this:
 
 <img width="881" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
+---
 
 ## Add additional fields to `groupBy` results
 
