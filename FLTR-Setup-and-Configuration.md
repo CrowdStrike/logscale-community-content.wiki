@@ -4,9 +4,22 @@ This article walks through the steps of configuring your Falcon LTR instance, ak
 
 # Prerequisites
 
+## Org owner permissions
+
 You must be logged in as the organizational owner, or have been promoted to the organizational owner role. This can be determined by clicking on the user icon in the upper-right corner and looking for the text `Organization Owner`. 
 
 > <img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8bb2970c-10b8-4724-b9ed-f5db40da131c">
+
+## Change interactions role
+
+Depending on the LogScale version, you may need to add the "Change interactions" option to your role. 
+
+1. Click on the profile icon in the top-right corner, followed by "Organization settings". 
+2. Click on "Roles" on the left side, followed by "Admin" for the role, and then "Edit role" on the bottom right. 
+3. Check "Change interactions" followed by "Save changes".
+
+<img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8b8e4beb-94cb-41c7-ac99-e5abee115c9d">
+
 
 # Repositories and views
 
