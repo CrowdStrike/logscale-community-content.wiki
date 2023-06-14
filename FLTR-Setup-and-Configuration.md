@@ -1,6 +1,6 @@
 # Summary
 
-This article walks through the steps of configuring your Falcon LTR instance, aka FLTR. The actual steps only take a few minutes to complete. The instructions are verbose to ensure everything is explained completely. This assumes your FLTR instance has already been provisioned. 
+This article walks through the steps of configuring your Falcon LTR instance, aka FLTR. These steps only take a few minutes to complete! The instructions are verbose to ensure everything is explained completely. This assumes your FLTR instance has already been provisioned. 
 
 # Prerequisites
 
