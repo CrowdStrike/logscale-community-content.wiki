@@ -10,9 +10,9 @@ Welcome to the LogScale and FLTR community wiki!
 
 ## Specific to Falcon telemetry
 
-- [FLTR Hunting and Investigations](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Hunting-and-Investigations): ever wondered how to hunt through Falcon telemetry data, aka FDR? This is likely the best place to start. 
-
 - [FLTR Setup and Configuration](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Setup-and-Configuration): this walks you through the initial setup and configuration of Falcon Long Term Repository, aka FLTR. 
+
+- [FLTR Hunting and Investigations](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Hunting-and-Investigations): ever wondered how to hunt through Falcon telemetry data, aka FDR? Start here. 
 
 ## Everything else
 
