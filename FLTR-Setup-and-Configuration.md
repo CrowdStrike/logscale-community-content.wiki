@@ -73,7 +73,9 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 
 ## Jump-start the `fdr_aidmaster.csv` file creation
 
-:warning: IMPORTANT :warning:: failure to follow these steps will result in a temporary error about `aid_master.csv` not being found. The file is generated every 3 hours. The file generation does not happen immediately when the package is first installed. The steps below allow you to jumpstart that process.
+:warning: IMPORTANT :warning:
+
+Failure to follow these steps will result in a temporary error about `aid_master.csv` not being found. The file is generated every 3 hours. The file generation does not happen immediately when the package is first installed. The steps below allow you to jumpstart that process. Please ensure you follow the last step which involves changes the schedule back to the default settings. 
 
 1. Click on the "Alerts" tab at the top, followed by "Scheduled searches" on the left side. Then click on "FLTR aidmaster Generation" to edit the search. 
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8653c579-4233-47d1-abfc-8fff29ee8873">
@@ -84,7 +86,7 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 3. Click on "All scheduled searches" near the top. This will take you back to the scheduled search list. At this point you'll be waiting 1-2 minutes for the file to generate. Hit refresh after about a minute. The file has been generated once you see "Last triggered: X seconds ago" in the UI.
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/91df38d5-749f-442c-9f26-5db4c688ce45"><br><img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/72336909-4fbb-4a60-82fe-141371b78970">
 
-4. :warning: IMPORTANT :warning:: you'll need to change the scheduled search back to the original time scheduled. Click on the "Alerts" tab at the top, followed by "Scheduled searches" on the left side. Then click on "FLTR aidmaster Generation" to edit the search. Change the "Search schedule (cron expression)" back to `H */3 * * *` and click "Save scheduled search".
+4. You'll need to change the scheduled search back to the original time scheduled. Click on the "Alerts" tab at the top, followed by "Scheduled searches" on the left side. Then click on "FLTR aidmaster Generation" to edit the search. Change the "Search schedule (cron expression)" back to `H */3 * * *` and click "Save scheduled search".
 > <img width="1163" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/2499545e-c465-4567-b9f7-156e87d07ecc">
 
 # Summary
