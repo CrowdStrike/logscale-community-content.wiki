@@ -71,7 +71,7 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 2. Scroll down to `crowdstrike/fltr-core` package in the Marketplace list, click on the package, and then "Install package" in the upper-right. This will bring up a window showing the package contents. Click "Install" at the bottom. The package has now been installed. 
 > <img width="600" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1e4d8353-0183-46c7-a7ac-650dfbf62e45">
 
-## Jump-start the `fdr_aidmaster.csv` file creation
+## Jumpstart the `fdr_aidmaster.csv` file creation
 
 :warning: IMPORTANT :warning:
 
