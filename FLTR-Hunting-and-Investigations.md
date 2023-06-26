@@ -893,9 +893,3 @@ Hunt for child process of "whoami" spawning underneath Java.exe process. You can
 | join({#event_simpleName=CommandHistory ImageFileName=/whoami\.exe/i}, key=TargetProcessId, field=ParentProcessId, include=CommandHistory)
 | table([@timestamp, cid, aid, Customer, #event_simpleName, ImageFileName, CommandLine, TargetFileName, FileName, MD5HashData, SHA256HashData, CommandHistory], limit=1000)
 ```
-
-
-
-
-
-

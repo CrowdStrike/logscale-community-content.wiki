@@ -2,7 +2,6 @@ The Event Forwarding Playground is a self-contained docker environment made avai
 
 The following 2 diagrams provide details on what the Playground is and how to use it.
 
-
 ### Containers and their interactions
 <img width="450" alt="EVENT FORWARDING SETUP - OVERVIEW" src="https://user-images.githubusercontent.com/92693754/224853624-c29f2410-4f49-4c1b-af10-8d7aa96e66ec.png">
 
