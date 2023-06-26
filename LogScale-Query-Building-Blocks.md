@@ -97,7 +97,7 @@ This can be done by utilizing `case {}` statements and comparing the `@timestamp
 
 The end results looks like this:
 
-<img width="400" alt="image-2022-12-2_9-20-9" src="https://user-images.githubusercontent.com/113125023/214350915-6b61ef32-efdb-4bb1-809f-00bc5ec1816e.png">
+<img width="300" alt="image-2022-12-2_9-20-9" src="https://user-images.githubusercontent.com/113125023/214350915-6b61ef32-efdb-4bb1-809f-00bc5ec1816e.png">
 
 ### `bucket` method
 
@@ -108,7 +108,7 @@ thisSize := eventSize()
 | bucket(span=30d, function=avg(thisSize))
 ```
 
-<img width="400" alt="image-2022-12-2_9-26-37" src="https://user-images.githubusercontent.com/113125023/214350988-fa70e44e-0e42-4af2-8784-6ec3f4eabbf4.png">
+<img width="300" alt="image-2022-12-2_9-26-37" src="https://user-images.githubusercontent.com/113125023/214350988-fa70e44e-0e42-4af2-8784-6ec3f4eabbf4.png">
 
 ## Pass two averages to a timechart
 
@@ -249,7 +249,7 @@ groupBy([ComputerName, FileName], function=collect(DomainName))
 
 The results look like this:
 
-<img width="881" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
+<img width="300" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
 
 ## Add additional fields to `groupBy` results
 
@@ -261,7 +261,7 @@ groupBy([ComputerName, FileName], function=collect([DomainName, MD5HashData, SHA
 
 Notice the `[ ... ]`? That says "pass all of these into the function, and display the output". This is the result:
 
-<img width="1558" alt="image-2022-11-30_10-29-57" src="https://user-images.githubusercontent.com/113125023/214350420-ae442c44-2a5d-4583-9651-d0264c3f183a.png">
+<img width="300" alt="image-2022-11-30_10-29-57" src="https://user-images.githubusercontent.com/113125023/214350420-ae442c44-2a5d-4583-9651-d0264c3f183a.png">
 
 ## Add a `count` to `groupBy` results when using `collect`
 
@@ -273,7 +273,7 @@ groupBy(ComputerName, function=[collect(DomainName), count()])
 
 The results now include count() and look like this:
 
-<img width="777" alt="image-2022-11-30_10-38-7" src="https://user-images.githubusercontent.com/113125023/214350571-4ebc4d4a-1a63-4bf0-bc50-9e7ba0bc3a63.png">
+<img width="300" alt="image-2022-11-30_10-38-7" src="https://user-images.githubusercontent.com/113125023/214350571-4ebc4d4a-1a63-4bf0-bc50-9e7ba0bc3a63.png">
 
 ## Pass a `groupBy` result to `timechart`
 
@@ -479,7 +479,7 @@ What does that query actually mean?
 
 And a visualization of everything that was just described:
 
-<img width="1194" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
+<img width="300" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
 
 # Visualizations
 
