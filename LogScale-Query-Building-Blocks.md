@@ -97,7 +97,7 @@ This can be done by utilizing `case {}` statements and comparing the `@timestamp
 
 The end results looks like this:
 
-<img width="300" alt="image-2022-12-2_9-20-9" src="https://user-images.githubusercontent.com/113125023/214350915-6b61ef32-efdb-4bb1-809f-00bc5ec1816e.png">
+<img width="500" alt="image-2022-12-2_9-20-9" src="https://user-images.githubusercontent.com/113125023/214350915-6b61ef32-efdb-4bb1-809f-00bc5ec1816e.png">
 
 ### `bucket` method
 
@@ -108,7 +108,7 @@ thisSize := eventSize()
 | bucket(span=30d, function=avg(thisSize))
 ```
 
-<img width="300" alt="image-2022-12-2_9-26-37" src="https://user-images.githubusercontent.com/113125023/214350988-fa70e44e-0e42-4af2-8784-6ec3f4eabbf4.png">
+<img width="500" alt="image-2022-12-2_9-26-37" src="https://user-images.githubusercontent.com/113125023/214350988-fa70e44e-0e42-4af2-8784-6ec3f4eabbf4.png">
 
 ## Pass two averages to a timechart
 
@@ -249,7 +249,7 @@ groupBy([ComputerName, FileName], function=collect(DomainName))
 
 The results look like this:
 
-<img width="300" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
+<img width="500" alt="image-2022-11-30_10-16-22" src="https://user-images.githubusercontent.com/113125023/214350312-db000462-0998-4605-a884-63c54b9b8ba8.png">
 
 ## Add additional fields to `groupBy` results
 
@@ -261,7 +261,7 @@ groupBy([ComputerName, FileName], function=collect([DomainName, MD5HashData, SHA
 
 Notice the `[ ... ]`? That says "pass all of these into the function, and display the output". This is the result:
 
-<img width="300" alt="image-2022-11-30_10-29-57" src="https://user-images.githubusercontent.com/113125023/214350420-ae442c44-2a5d-4583-9651-d0264c3f183a.png">
+<img width="500" alt="image-2022-11-30_10-29-57" src="https://user-images.githubusercontent.com/113125023/214350420-ae442c44-2a5d-4583-9651-d0264c3f183a.png">
 
 ## Add a `count` to `groupBy` results when using `collect`
 
@@ -273,7 +273,7 @@ groupBy(ComputerName, function=[collect(DomainName), count()])
 
 The results now include count() and look like this:
 
-<img width="300" alt="image-2022-11-30_10-38-7" src="https://user-images.githubusercontent.com/113125023/214350571-4ebc4d4a-1a63-4bf0-bc50-9e7ba0bc3a63.png">
+<img width="500" alt="image-2022-11-30_10-38-7" src="https://user-images.githubusercontent.com/113125023/214350571-4ebc4d4a-1a63-4bf0-bc50-9e7ba0bc3a63.png">
 
 ## Pass a `groupBy` result to `timechart`
 
@@ -403,7 +403,7 @@ Let's say you have a field that contains a markdown URL as the value. You want t
 | groupBy([aid, ParentProcessId], function=[collect([ComputerName, UserName, ParentProcessId, ParentBaseFileName, FileName, CommandLine], limit=10000), count(FileName, as="FileNameCount"), count(CommandLine, as="CommandLineCount"), selectLast("Process Explorer")], limit=max)
 ```
 
-<img width="300" alt="image-2022-12-15_13-12-39" src="https://user-images.githubusercontent.com/113125023/214351170-2fe334c1-2958-4906-bb48-f6afad70607b.png">
+<img width="500" alt="image-2022-12-15_13-12-39" src="https://user-images.githubusercontent.com/113125023/214351170-2fe334c1-2958-4906-bb48-f6afad70607b.png">
 
 ## Create a fixed-width column using `format`
 
@@ -417,7 +417,7 @@ It's common to use `collect()` as a function with `groupBy()` to grab other valu
 
 This results in output similar to this:
 
-<img width="300" alt="image-2023-01-17_16-42-40" src="https://user-images.githubusercontent.com/113125023/214351280-e8a567cd-8fb8-458e-9c1e-99fd34ec7de1.png">
+<img width="500" alt="image-2023-01-17_16-42-40" src="https://user-images.githubusercontent.com/113125023/214351280-e8a567cd-8fb8-458e-9c1e-99fd34ec7de1.png">
 
 Instead, you'd like the `severity` aligned with the `detectionName` in the query results. This is where `format()` can be used to add "left-aligned right-padded" columns that combine the two values:
 
@@ -432,7 +432,7 @@ Instead, you'd like the `severity` aligned with the `detectionName` in the query
 
 The `format()` line says "pad the first value until it's 18 characters wide". You now end up with this:
 
-<img width="300" alt="image-2023-01-17_16-47-53" src="https://user-images.githubusercontent.com/113125023/214351356-60a67ed6-d450-4cc3-be82-7219d7578ab6.png">
+<img width="500" alt="image-2023-01-17_16-47-53" src="https://user-images.githubusercontent.com/113125023/214351356-60a67ed6-d450-4cc3-be82-7219d7578ab6.png">
 
 ## Create shorthand process lineage in the field processLineage
 
@@ -479,7 +479,7 @@ What does that query actually mean?
 
 And a visualization of everything that was just described:
 
-<img width="300" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
+<img width="500" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
 
 # Visualizations
 
@@ -502,7 +502,7 @@ This is probably the easier of the two methods. Let's take the following query:
 
 But we wanted a stacked bar chart :). Click on the "paintbrush" icon on the right side. Scroll down to "Interpolation" and change the "Type" to "Step after". Done! 
 
-<img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/d864377d-c9e2-479f-b5dd-e3e13a1d7b66">
+<img width="500" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/d864377d-c9e2-479f-b5dd-e3e13a1d7b66">
 
 ### Using `groupBy()` 
 
@@ -521,5 +521,5 @@ This is slightly more involved than the method above, but gives similar results.
 
 Select "Bar Chart" for the visualization and "Stacked" for the "Type".
 
-<img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1f90648c-d1fa-4c78-93b4-5ffa98e8d719">
+<img width="500" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1f90648c-d1fa-4c78-93b4-5ffa98e8d719">
 
