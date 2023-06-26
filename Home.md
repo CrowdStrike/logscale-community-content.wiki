@@ -4,7 +4,6 @@ Welcome to the LogScale and FLTR community wiki!
 
 - [LogScale Query Primer](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Query-Primer): a comprehensive guide on using the LogScale query language. 
 - [LogScale Query Building Blocks](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Query-Building-Blocks): this is a list of common questions we've seen in the field. If you've ever wondered how to accomplish X to get to Y, this is likely the place to start. 
-- [LogScale Function Addendum](https://github.com/CrowdStrike/logscale-community-content/wiki/LogScale-Function-Addendum): these are additional examples for common LogScale functions. The full function documentation [can be found here](https://library.humio.com/falcon-logscale/functions.html). 
 
 ## Specific to Falcon telemetry
 
@@ -14,4 +13,3 @@ Welcome to the LogScale and FLTR community wiki!
 ## Everything else
 
 - [Event Forwarding Playground](https://github.com/CrowdStrike/logscale-community-content/wiki/Event-Forwarding-Playground): this is a end-to-end setup of a self-contained, single node cluster, to test the Event Forwarding functionality of a Self-Hosted LogScale deployment. NOTE: You will need a development, trial, or PoC license.
-
