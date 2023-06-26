@@ -479,7 +479,7 @@ What does that query actually mean?
 
 And a visualization of everything that was just described:
 
-<img width="500" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
+<img width="800" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
 
 # Visualizations
 
