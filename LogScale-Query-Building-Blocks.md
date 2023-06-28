@@ -481,6 +481,24 @@ And a visualization of everything that was just described:
 
 <img width="800" alt="image-2022-11-30_17-6-18" src="https://user-images.githubusercontent.com/113125023/214350750-005a15a1-e33f-43f7-b4f2-06360ad72f02.png">
 
+Another example:
+
+- We want to find the `UserName` from a `UserSid` in a `ProcessRollup2` event.
+- The `ProcessRollup2` events only have a `UserSid`.
+- The `UserIdentity` events have a `UserName` and a `UserSid`.
+- The common field between them is `UserSid`. 
+
+Easy! We just join them together:
+
+```
+// Get the PR2 events.
+#event_simpleName=ProcessRollup2
+// Only grab the ones with a UserCid.
+| UserSid=*
+// Join the two together based on the UserSid.
+| join({#event_simpleName=UserIdentity}, field=UserSid, include=[UserName], limit=100000)
+```
+
 # Visualizations
 
 ## Create a stacked bar chart over time
