@@ -41,7 +41,7 @@ https://library.humio.com/
 | replace(field=UserIsAdmin, regex="0", with="False")
 ```
 
-## Search for IP IOCs across a data set.
+## Search for IP IOCs across a data set
 
 ```
 // Ignore RFC1918-ish IP address on the "src_ip" field. 
@@ -50,7 +50,7 @@ https://library.humio.com/
 | ioc:lookup(src_ip, type=ip_address, confidenceThreshold=unverified, strict=true)
 ```
 
-## Search for domain IOCs across a data set.
+## Search for domain IOCs across a data set
 
 ```
 // Ensure the domain name has a . somewhere.
@@ -63,7 +63,7 @@ DomainName=/\./
 | ioc:lookup(field=DomainName, type=domain, confidenceThreshold=unverified, strict=true)
 ```
 
-## Search for URL IOCs across a data set.
+## Search for URL IOCs across a data set
 
 ```
 // Ensure it's all lowercase. 
