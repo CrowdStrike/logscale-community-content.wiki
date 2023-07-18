@@ -8,7 +8,7 @@ This article walks through configuration of your Falcon LTR instance, aka FLTR. 
 
 You must be logged in as the organizational owner, or have been promoted to the organizational owner role. This can be determined by clicking on the user icon in the upper-right corner and looking for the text `Organization Owner`. 
 
-> <img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8bb2970c-10b8-4724-b9ed-f5db40da131c">
+<img width="300" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/8bb2970c-10b8-4724-b9ed-f5db40da131c">
 
 ## Change interactions role
 
@@ -69,6 +69,8 @@ These steps walk you through installing the `crowdstrike/fltr-core` package into
 
 2. Scroll down to `crowdstrike/fltr-core` package in the Marketplace list, click on the package, and then "Install package" in the upper-right. This will bring up a window showing the package contents. Click "Install" at the bottom. The package has now been installed. 
 > <img width="400" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/1e4d8353-0183-46c7-a7ac-650dfbf62e45">
+
+3. Select "Run on behalf of organization" for the query model, and then click the "Install" button. 
 
 ## Jumpstart the `fdr_aidmaster.csv` file creation
 
