@@ -122,7 +122,23 @@ This creates two averages, `avgConfigStateHash` and `avgConnectTime`, and then p
 
 ## Create a case-insensitive user input
 
+### `wildcard()` function
+
+The `wildcard()` function was added in the 1.102.0 release of LogScale. This function can be used for case-insensitive user inputs. 
+
+```
+// The ?variable will create an input box.
+// Feed that directly into the wildcard() match.
+// Please note the =~ which is the same as "field" parameter. 
+
+user.email=~wildcard(?Username, ignoreCase=true)
+```
+
+The above says "check ?Username against user.email and make it case-insensitive".
+
 ### Single input
+
+**Note**: this is a legacy method. The `wildcard()` function is much easier. 
 
 User inputs can be created by putting a `?` in front of the input name, e.g. `?username` would create a username input. You'll see these in dashboards, but they can also be used in queries. The inputs are case-sensitive by default. This means that an input of "ADministrator" would not match "administrator", "Administrator, etc. The solution is to use the `test()` function and compare everything in lowercase. For example:
 
@@ -139,6 +155,8 @@ test(lower(thisInput) == lower(UserName))
 Because we're comparing everything in lowercase, an input of "administrator" would match "Administrator", "ADMinistrator", "AdMiNiSTRATOR", etc. 
 
 ### Multiple inputs
+
+**Note**: this is a legacy method. The `wildcard()` function is much easier. 
 
 Another example of this is when we have multiple inputs, e.g. `?ComputerName`, `?aid`, and `?cid`. Let's say we only need `?ComputerName` to be case-insensitive. It'd look like this:
 
@@ -234,6 +252,51 @@ createEvents("45.513466,-122.75999,2023-01-31 23:59:45.559,\"Golden-Crowned Spar
 drop(@rawstring)
 ```
 :bird: :bird: 
+
+# Related to arrays
+
+## Reformat a JSON array
+
+By default, the `parseJson()` function will turn an array into separate fields. Let's say you have this:
+
+```
+{
+  "HostnameField":"SE-CPE-RDP",
+  "Commands": [
+    "runscript -Raw=```Get-ChildItem .\n```",
+    "pwd",
+    "update list",
+    "update history"
+  ],
+  "UTCTimestamp":1694553805000
+}
+```
+
+You'd end up with the following fields:
+
+```
+Commands[0]
+Commands[1]
+Commands[2]
+Commands[3]
+```
+
+Let's say you want to recombine those into a single field, with each value separated by a `\n`. Meet the `concatArray()` function:
+
+```
+// Quick filter that we know will bring back an array. 
+#streamingApiEvent=Event_RemoteResponseSessionEndEvent
+
+// Recombine the "Commands[]" values as "commandsArray" and separate them all by a new line character. 
+| concatArray(Commands, as=commandsArray, separator="\n")
+
+// Display the results. 
+| select([@timestamp, HostnameField, commandsArray])
+```
+
+Example output:
+
+<img width="500" alt="" src="">
 
 # Related to `groupBy()`
 
