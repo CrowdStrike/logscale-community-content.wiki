@@ -296,7 +296,7 @@ Let's say you want to recombine those into a single field, with each value separ
 
 Example output:
 
-<img width="500" alt="" src="">
+<img width="500" alt="image" src="https://github.com/CrowdStrike/logscale-community-content/assets/113125023/d80946b3-e943-4679-a65c-c6f51781b655">
 
 # Related to `groupBy()`
 
