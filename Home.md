@@ -13,3 +13,4 @@ Welcome to the LogScale and FLTR community wiki!
 ## Everything else
 
 - [Event Forwarding Playground](https://github.com/CrowdStrike/logscale-community-content/wiki/Event-Forwarding-Playground): this is a end-to-end setup of a self-contained, single node cluster, to test the Event Forwarding functionality of a Self-Hosted LogScale deployment. NOTE: You will need a development, trial, or PoC license.
+- [Falcon LogScale Package Standards](https://github.com/CrowdStrike/logscale-community-content/wiki/Falcon-Logscale-Package-Standards): This document describes our first package standards. This version of the standard is considered a minimum viable product that we can move forward with. Other revisions will follow in time.
