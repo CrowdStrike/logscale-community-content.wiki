@@ -23,8 +23,6 @@ Rules
 
 > 3. Parsers shall have comments describing the logic that goes on in them.
 
-> > 1. An example can be seen in the [Ansible parser](https://bitbucket.cicd.dc/projects/HMP/repos/redhat-ansible/browse/parsers/ansible.yaml?until=58f5b5e69d94ea1ee4bcc34c56aaab3fc9e91cd3&untilPath=parsers%2Fansible.yaml#101-143).
-
 > 4. Parsers shall tag the field **event.outcome**
 > 5. Parsers shall put the following tags on all events:
 > >1.  **#Vendor**
@@ -33,7 +31,6 @@ Rules
 > > > > * **observer.vendor**
 > > > > * **vulnerability.scanner.vendor**
 > > > > * **device.manufacturer**
-> > > 3. See [Vendor guidelines](https://bitbucket.cicd.dc/projects/HMP/repos/community/browse/vendors.md) for guidelines on which vendor name to use.
 
 > 6. Parsers shall always set the following fields for all events, unless otherwise noted:
 > > 1. **@timestamp**
