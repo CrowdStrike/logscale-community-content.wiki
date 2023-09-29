@@ -25,7 +25,7 @@ Rules
 
 > > 1. An example can be seen in the [Ansible parser](https://bitbucket.cicd.dc/projects/HMP/repos/redhat-ansible/browse/parsers/ansible.yaml?until=58f5b5e69d94ea1ee4bcc34c56aaab3fc9e91cd3&untilPath=parsers%2Fansible.yaml#101-143).
 
-> 4. Parsers shall tag the field event.outcome.
+> 4. Parsers shall tag the field event.outcome
 > 5. Parsers shall put the following tags on all events:
 > >1.  #Vendor
 > > > 1. The vendor name used here must match the vendor name used in the package scope (e.g. "amazon" for "amazon/cloudtrail").
@@ -44,7 +44,7 @@ Rules
 > > 3. ecs.version
 > > > * This field shall contain the version of ECS that is being followed by the parser
 > > 4. Parser_version
-> > > 1. This field shall contain a MAJOR.MINOR.PATCH version number ala Semantic Versioning.
+> > > 1. This field shall contain a **MAJOR.MINOR.PATCH** version number ala Semantic Versioning.
 > > > 1. This version number is independant of the package version.
 > > > 1. The rules for updating the version number are:
 > > > > * Any change to an existing field (large or small) is a breaking change, and requires a new major version.
@@ -58,9 +58,9 @@ Rules
 > > 2. As we have not garnered a lot of experience with this work yet, we leave a fair amount of leeway for choosing wrong here. When we find out that we are either using a field wrongly, or missing a field, we can go back and fix it. Once we have more experience, we will introduce more rigor around this process.
 
 > 8. The only fields in the ECS which parsers shall deviate from are:
-> > 1. Fields which we use as tags have their names prefixed with #.
-> > 1. The field message shall not be present, since we use @rawstring instead.
-> > 1. The field event.ingested shall not be present, since we use @ingesttimestamp instead.
+> > 1. Fields which we use as tags have their names prefixed with **#**.
+> > 1. The field **message** shall not be present, since we use **@rawstring** instead.
+> > 1. The field **event.ingested** shall not be present, since we use **@ingesttimestamp** instead.
 
 > 9. Parsers shall strive to make all fields in a log event available as actual LogScale fields, even if they don’t match a field in ECS. Any field which is made available like this, and is not an ECS field, should have its name prefixed with the string literal “Vendor.”
 
