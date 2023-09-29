@@ -25,32 +25,32 @@ Rules
 
 > > 1. An example can be seen in the [Ansible parser](https://bitbucket.cicd.dc/projects/HMP/repos/redhat-ansible/browse/parsers/ansible.yaml?until=58f5b5e69d94ea1ee4bcc34c56aaab3fc9e91cd3&untilPath=parsers%2Fansible.yaml#101-143).
 
-> 4. Parsers shall tag the field event.outcome
+> 4. Parsers shall tag the field **event.outcome**
 > 5. Parsers shall put the following tags on all events:
-> >1.  #Vendor
+> >1.  **#Vendor**
 > > > 1. The vendor name used here must match the vendor name used in the package scope (e.g. "amazon" for "amazon/cloudtrail").
 > > > 2. If a parser sets any of the following fields, those must be consistent with vendor names used in other PaSta parsers:
-> > > > * observer.vendor
-> > > > * vulnerability.scanner.vendor
-> > > > * device.manufacturer
+> > > > * **observer.vendor**
+> > > > * **vulnerability.scanner.vendor**
+> > > > * **device.manufacturer**
 > > > 3. See [Vendor guidelines](https://bitbucket.cicd.dc/projects/HMP/repos/community/browse/vendors.md) for guidelines on which vendor name to use.
 
 > 6. Parsers shall always set the following fields for all events, unless otherwise noted:
-> > 1. @timestamp
+> > 1. **@timestamp**
 > > >  * Only if events contain a timestamp that describes the time of the actual event
 
 > > 2. Event [categorization fields](https://www.elastic.co/guide/en/ecs/current/ecs-category-field-values-reference.html) ([kind](https://www.elastic.co/guide/en/ecs/current/ecs-allowed-values-event-kind.html), [type](https://www.elastic.co/guide/en/ecs/current/ecs-allowed-values-event-type.html), [category](https://www.elastic.co/guide/en/ecs/current/ecs-allowed-values-event-category.html), [outcome](https://www.elastic.co/guide/en/ecs/current/ecs-allowed-values-event-outcome.html))
-> > > * event.outcome shall only be assigned when an event can logically contain an outcome.
-> > 3. ecs.version
+> > > * **event.outcome** shall only be assigned when an event can logically contain an outcome.
+> > 3. **ecs.version**
 > > > * This field shall contain the version of ECS that is being followed by the parser
-> > 4. Parser_version
+> > 4. **Parser_version**
 > > > 1. This field shall contain a **MAJOR.MINOR.PATCH** version number ala Semantic Versioning.
 > > > 1. This version number is independant of the package version.
 > > > 1. The rules for updating the version number are:
 > > > > * Any change to an existing field (large or small) is a breaking change, and requires a new major version.
 > > > > * If new fields are added, then a new minor version is sufficient.
 > > > > * Patch versions are for parser changes that do not affect which fields are output by it (performance optimization, etc.)
-> > 5. Product
+> > 5. **Product**
 > > > * This field is the name of the product that produced the event.
 
 > 7. For any given data source, the author of the parser shall determine, on a best-effort basis, which domain specific fields are applicable to the data.
@@ -62,9 +62,9 @@ Rules
 > > 1. The field **message** shall not be present, since we use **@rawstring** instead.
 > > 1. The field **event.ingested** shall not be present, since we use **@ingesttimestamp** instead.
 
-> 9. Parsers shall strive to make all fields in a log event available as actual LogScale fields, even if they don’t match a field in ECS. Any field which is made available like this, and is not an ECS field, should have its name prefixed with the string literal “Vendor.”
+> 9. Parsers shall strive to make all fields in a log event available as actual LogScale fields, even if they don’t match a field in ECS. Any field which is made available like this, and is not an ECS field, should have its name prefixed with the string literal **“Vendor.”**
 
-> > 1. This gives the ECS fields the “root” namespace, while vendor specific fields can always be found with the “Vendor.” prefix. Should a user want the vendor specific fields, they can search for a given #Vendor and #Product to see only the data for those fields.
+> > 1. This gives the ECS fields the “root” namespace, while vendor specific fields can always be found with the “Vendor.” prefix. Should a user want the vendor specific fields, they can search for a given **#Vendor** and **#Product** to see only the data for those fields.
 
 > 10. Parsers shall assume they receive one event at a time.
 
@@ -83,7 +83,7 @@ Rules
 
 > > 1. Using capital letters for field names follows [the guidance from ECS](https://www.elastic.co/guide/en/ecs/current/ecs-custom-fields-in-ecs.html) on how to add event fields outside the schema.
 > > 2. Example of fully custom field: Vendor, Vendor.type
-> > 3. Example of extending ECS with custom field: observer.Sub_type
+> > 3. Example of extending ECS with custom field: **observer.Sub_type**
 
 **2. Documentation**
 
