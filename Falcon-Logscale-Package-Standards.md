@@ -75,17 +75,17 @@ Any field which is made available like this, and is not an ECS field, should hav
 
 That is, events should not be in bulk by the time they reach the parser. We have previously seen examples where a group of logs would be ingested by the parser, so the parser had to split them out into separate events. This leaves it up to the implementer, who is sending events to a LogScale endpoint where a PaSta parser is applied, to get the events to the parser in such a state. Any transport we explicitly support in the package should also target this way of working.
 
-### 10. Parsers shall assume they receive events with no transport data wrapping.
+### 10. Parsers shall assume they receive events with no transport data wrapping
 
-> > 1. This has been a problem in some cases previously, where parsers need to deal with logs which are wrapped in some custom data (e.g. a layer of JSON), and the parser had to be customized for that specific scenario.
-> > 2. This leaves it up to the implementer, who is sending events to a LogScale endpoint where a PaSta parser is applied, to get the events to the parser in such a state.
-> > 3. Any transport we explicitly support in the package should also target this way of working.
+* This has been a problem in some cases previously, where parsers need to deal with logs which are wrapped in some custom data (e.g. a layer of JSON), and the parser had to be customized for that specific scenario.
+* This leaves it up to the implementer, who is sending events to a LogScale endpoint where a PaSta parser is applied, to get the events to the parser in such a state.
+* Any transport we explicitly support in the package should also target this way of working.
 
-> 12. Any non-ECS fields shall start with a capital letter to guarantee these fields won't conflict with a future ECS version.
+### 11. Any non-ECS fields shall start with a capital letter to guarantee these fields won't conflict with a future ECS version
 
-> > 1. Using capital letters for field names follows [the guidance from ECS](https://www.elastic.co/guide/en/ecs/current/ecs-custom-fields-in-ecs.html) on how to add event fields outside the schema.
-> > 2. Example of fully custom field: Vendor, Vendor.type
-> > 3. Example of extending ECS with custom field: **observer.Sub_type**
+* Using capital letters for field names follows [the guidance from ECS](https://www.elastic.co/guide/en/ecs/current/ecs-custom-fields-in-ecs.html) on how to add event fields outside the schema.
+* Example of fully custom field: Vendor, Vendor.type
+* Example of extending ECS with custom field: **observer.Sub_type**
 
 # Documentation
 
