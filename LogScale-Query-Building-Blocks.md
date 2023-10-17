@@ -182,9 +182,9 @@ Another example of this is when we have multiple inputs, e.g. `?ComputerName`, `
 Let's say you want to display the relationship between the `ParentBaseFileName`, `FileName`, and `RawProcessId`. You can use the `format()` function to display these similar to a process tree. Take the following query as an example:
 
 ```
-#event_simpleName=ProcessRollup2 event_platform=Win ParentBaseFileName="explorer.exe"
-| ImageFileName=/(\\Device\\HarddiskVolume\d+)?(?<FilePath>\\.+\\)(?<FileName>.+$)/
-| ExecutionChain:=format(format="%s\n\t└ %s (%s)", field=[ParentBaseFileName, FileName, RawProcessId])
+#event_simpleName = ProcessRollup2 event_platform = Win ParentBaseFileName = "explorer.exe"
+| ImageFileName = /(\\Device\\HarddiskVolume\d+)?(?<FilePath>\\.+\\)(?<FileName>.+$)/
+| ExecutionChain := format(format="%s\n\t└ %s (%s)", field=[ParentBaseFileName, FileName, RawProcessId])
 | select(ExecutionChain)
 ```
 
