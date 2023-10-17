@@ -177,6 +177,24 @@ Another example of this is when we have multiple inputs, e.g. `?ComputerName`, `
 
 # Formatting and fields
 
+## Create a process tree
+
+Let's say you want to display the relationship between the `ParentBaseFileName`, `FileName`, and `RawProcessId`. You can use the `format()` function to display these similar to a process tree. Take the following query as an example:
+
+```
+#event_simpleName=ProcessRollup2 event_platform=Win ParentBaseFileName="explorer.exe"
+| ImageFileName=/(\\Device\\HarddiskVolume\d+)?(?<FilePath>\\.+\\)(?<FileName>.+$)/
+| ExecutionChain:=format(format="%s\n\t└ %s (%s)", field=[ParentBaseFileName, FileName, RawProcessId])
+| select(ExecutionChain)
+```
+
+The `format()` line will format the output to this:
+
+```
+explorer.exe
+	└ SecurityHealthSystray.exe (5700)
+```
+
 ## Assign or create a dynamic field
 
 The documentation lists a few different methods. By far, the easiest way is to use the `:=` shorthand. The field before `:=` will be assigned the value of whatever is after it. This can be other fields, functions, strings, etc. For example, if bytes already has a byte count and you'd like to convert that to megabytes:
