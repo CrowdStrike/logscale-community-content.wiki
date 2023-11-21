@@ -5,7 +5,7 @@ This document describes our first package standards. This version of the standar
 
 Prior to this standard, LogScale did not utilize a schema or data model of any kind. This approach allows great freedom in ingesting arbitrary data, but makes it very difficult to combine data across different data sources. In order to build a more coherent package ecosystem, we needed a common standard to move towards, where customers can combine their data in sensible ways without building something custom all the time.
 
-**Version 0.2.0**
+**Version 0.3.0**
 We want our packages going forward to follow the Elastic Common Schema (ECS), with the only exceptions noted below. Our parsers will normalize the data and fit it into the ECS data model on a best effort basis. We use the latest 8.x version of ECS (which is the current major version at the time of writing). We are free to upgrade to minor and patch revisions without updating this standard, but going to a new major version requires a new PaSta revision.
 
 # Rules
@@ -64,7 +64,7 @@ Parsers shall always set the following fields for all events, unless otherwise n
 ### 7. The only fields in the ECS which parsers shall deviate from are the following
 
 * Fields which we use as tags have their names prefixed with `#`.
-* The field `message` shall not be present, since we use `@rawstring` instead.
+* The field `event.original` shall not be present, since we use `@rawstring` instead.
 * The field `event.ingested` shall not be present, since we use `@ingesttimestamp` instead.
 
 ### 8. Parsers shall strive to make all fields in a log event available as actual LogScale fields, even if they don’t match a field in ECS
