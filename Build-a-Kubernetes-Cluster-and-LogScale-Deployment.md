@@ -240,7 +240,7 @@ spec:
     - name: "SINGLE_USER_USERNAME"
       value: "admin"
     - name: "SINGLE_USER_PASSWORD"
-      value:  "ch4ng3th1sp4ss"
+      value: "ch4ng3th1sp4ss"
     - name: "AUTHENTICATION_METHOD"
       value: "single-user"
 ```
