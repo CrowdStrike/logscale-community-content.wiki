@@ -291,12 +291,13 @@ kubectl -n logging apply -f humio-service.yaml
 
 # Check for sanity. 
 kubectl -n logging describe Service
-kubectl -n logging get service
+kubectl -n logging get Service
 
 # Ensure the connection is successful. 
 # At this point you should be able to connect via HTTP on the ip address or DNS name. 
 # http://$public_ip_or_dns_name_of_host:28080
 ```
+
 # Enable TLS
 ```
 # Change the TLS setting in the file to true.
