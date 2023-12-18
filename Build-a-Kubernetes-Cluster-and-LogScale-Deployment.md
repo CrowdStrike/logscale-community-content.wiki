@@ -504,4 +504,30 @@ kubectl -n ingress-nginx get services
 # At this point you should be able to connect via HTTPS on the DNS name. 
 # https://$dns_name_of_host:28443
 ```
+# Troubleshooting
+```
+# Deleting things that were applied.
+# Literally just swap out "apply" with "delete" on the above commands. 
+kubectl -n logging delete -f kafka.yaml
+kubectl -n logging delete -f logscale-00.yaml
+kubectl -n ingress-nginx delete -f ingress-nodeport.yaml
 
+# Find out details about a service.
+kubectl -n logging describe Kafka
+kubectl -n logging describe Deployment
+kubectl -n logging describe Service
+kubectl -n logging describe HumioCluster
+kubectl -n logging describe Ingress
+
+# Show which services are listening on which ports. 
+kubectl -n logging get service
+
+# List all running pods in a namespace.
+kubectl -n logging get pods
+
+# Get logs from a particular pod.
+kubectl -n logging logs logscale-00-core-tbqxdh
+
+# Get application logs from a pod.
+kubectl -n logging logs logscale-00-core-tbqxdh -c humio
+```
