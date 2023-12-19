@@ -180,7 +180,7 @@ kind: HumioCluster
 metadata:
   name: logscale-00
 spec:
-  image: "humio/humio-core:1.118.0"
+  image: "humio/humio-core:1.119.0"
   license:
      secretKeyRef:
        name: logscale-00-license
@@ -194,11 +194,11 @@ spec:
     enabled: false
   resources:
     limits:
-      cpu: "4"
-      memory: 4Gi
+      cpu: "6"
+      memory: 24Gi
     requests:
-      cpu: "1"
-      memory: 2Gi
+      cpu: "2"
+      memory: 8Gi
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
@@ -232,9 +232,13 @@ spec:
     accessModes: [ReadWriteOnce]
     resources:
       requests:
-        storage: 40Gi
+        storage: 192 Gi
+  dataVolumePersistentVolumeClaimPolicy:
+    reclaimType: OnNodeDelete
   extraKafkaConfigs: "security.protocol=PLAINTEXT"
   environmentVariables:
+    - name: USING_EPHEMERAL_DISKS
+      value: "true"
     - name: "KAFKA_SERVERS"
       value: "kafka-00-kafka-bootstrap:9092"
     - name: "SINGLE_USER_USERNAME"
@@ -264,7 +268,7 @@ kubectl -n logging describe HumioCluster
 
 # Create the service.
 # Add the section below this.
-vi humio-service.yaml
+vi logscale-service.yaml
 ```
 
 ```
@@ -272,13 +276,13 @@ vi humio-service.yaml
 apiVersion: v1
 kind: Service
 metadata:
-  name: humio-service
+  name: logscale-service
 spec:
   type: NodePort
   selector:
     app.kubernetes.io/instance: logscale-00
   ports:
-  - name: humio-ingress
+  - name: logscale-ingress
     protocol: TCP
     port: 8080
     targetPort: 8080
@@ -287,7 +291,7 @@ spec:
 
 ```
 # Apply the config.
-kubectl -n logging apply -f humio-service.yaml
+kubectl -n logging apply -f logscale-service.yaml
 
 # Check for sanity. 
 kubectl -n logging describe Service
@@ -317,6 +321,8 @@ kubectl -n logging describe HumioCluster
 
 # Add ingress.
 helm upgrade --install ingress-nginx ingress-nginx --repo https://kubernetes.github.io/ingress-nginx --namespace ingress-nginx --create-namespace
+
+# Change any "logscale.logscale-00.com" references below to the real DNS domain being used. 
 
 # Create certs.
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout logscale.logscale-00.com.key -out logscale.logscale-00.com.crt -subj "/CN=logscale.logscale-00.com/O=logscale.logscale-00.com"
@@ -381,7 +387,7 @@ spec:
   selector:
     app.kubernetes.io/name: ingress-nginx
   ports:
-  - name: humio-ingress
+  - name: logscale-ingress
     protocol: TCP
     port: 443
     targetPort: 443
@@ -399,6 +405,7 @@ kubectl -n ingress-nginx get services
 # At this point you should be able to connect via HTTPS on the DNS name. 
 # https://$dns_name_of_host:28443
 ```
+
 # Troubleshooting
 ```
 # Deleting things that were applied.
