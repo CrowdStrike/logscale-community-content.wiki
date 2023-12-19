@@ -32,6 +32,7 @@ curl https://kurl.sh/latest | sudo bash
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
+bash -l
 
 # Check the nodes.
 # Run on the COORDINATOR node.
