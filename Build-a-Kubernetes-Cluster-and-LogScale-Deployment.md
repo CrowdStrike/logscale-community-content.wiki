@@ -305,7 +305,8 @@ kubectl -n logging get Service
 
 # Enable TLS
 ```
-# Change the TLS setting in the file to true.
+# Change the TLS setting in the file to true and save the file.
+# It's under "tls.enabled" which is "false" by default. 
 vi logscale-00.yaml
 
 # Install cert manager. 
