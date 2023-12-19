@@ -434,4 +434,7 @@ kubectl -n logging logs logscale-00-core-tbqxdh
 
 # Get application logs from a pod.
 kubectl -n logging logs logscale-00-core-tbqxdh -c humio
+
+# Easily view everything about your deployment.
+# https://github.com/derailed/k9s
 ```
