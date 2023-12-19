@@ -240,7 +240,7 @@ spec:
     reclaimType: OnNodeDelete
   extraKafkaConfigs: "security.protocol=PLAINTEXT"
   environmentVariables:
-    - name: USING_EPHEMERAL_DISKS
+    - name: "USING_EPHEMERAL_DISKS"
       value: "true"
     - name: "KAFKA_SERVERS"
       value: "kafka-00-kafka-bootstrap:9092"
