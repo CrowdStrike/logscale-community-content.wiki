@@ -235,7 +235,7 @@ spec:
     accessModes: [ReadWriteOnce]
     resources:
       requests:
-        storage: 192 Gi
+        storage: 192Gi
   dataVolumePersistentVolumeClaimPolicy:
     reclaimType: OnNodeDelete
   extraKafkaConfigs: "security.protocol=PLAINTEXT"
