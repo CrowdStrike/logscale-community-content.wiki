@@ -143,7 +143,7 @@ kubectl -n logging get pods -w
 # Wait until it says the deployment is complete.
 kubectl -n logging describe Kafka
 
-# Continue when it no longer shows "Type: NotReady". 
+# Continue when it doesn't show "Type: NotReady". 
 ```
 
 # Install LogScale
