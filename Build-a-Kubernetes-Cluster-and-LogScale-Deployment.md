@@ -437,4 +437,10 @@ kubectl -n logging logs logscale-00-core-tbqxdh -c humio
 
 # Easily view everything about your deployment.
 # https://github.com/derailed/k9s
+
+# Enable metrics on the cluster.
+wget https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+vi components.yaml
+# Add "- --kubelet-insecure-tls" under "- --metric-resolution=15s", minus the quotes. Save the file.
+kubectl apply -f components.yaml
 ```
