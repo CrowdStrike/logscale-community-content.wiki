@@ -183,7 +183,7 @@ kind: HumioCluster
 metadata:
   name: logscale-00
 spec:
-  image: "humio/humio-core:1.119.0"
+  image: "humio/humio-core:1.118.1"
   license:
      secretKeyRef:
        name: logscale-00-license
@@ -197,11 +197,11 @@ spec:
     enabled: false
   resources:
     limits:
-      cpu: "6"
-      memory: 24Gi
+      cpu: "2"
+      memory: 12Gi
     requests:
       cpu: "2"
-      memory: 8Gi
+      memory: 12Gi
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
