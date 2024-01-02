@@ -3,7 +3,7 @@
 This walks through the process of building a Kubernetes cluster across 3 nodes. The following was used for each node:
 
 * Ubuntu 22.04.1
-* (x3) t3.2xlarge instances
+* (x3) i3.2xlarge instances
 * 256 GB of gp2 for each instance. 
 
 Please note this was written for lab usage. It has not been tested for speed, scale, or supportability. You will need a valid LogScale license for the deployment. 
