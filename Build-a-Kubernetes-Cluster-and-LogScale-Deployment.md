@@ -44,8 +44,8 @@ kubectl get nodes
 
 # Check the website for the latest version.
 wget https://github.com/strimzi/strimzi-kafka-operator/releases/download/0.38.0/strimzi-0.38.0.tar.gz
-tar xzvf strimzi-0.38.0.tar.gz 
-cd strimzi-0.38.0
+tar xzvf strimzi-0.39.0.tar.gz 
+cd strimzi-0.39.0
 
 # Create the namespaces.
 kubectl create ns kafka
