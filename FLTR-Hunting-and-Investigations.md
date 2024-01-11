@@ -893,3 +893,52 @@ Hunt for child process of "whoami" spawning underneath Java.exe process. You can
 | join({#event_simpleName=CommandHistory ImageFileName=/whoami\.exe/i}, key=TargetProcessId, field=ParentProcessId, include=CommandHistory)
 | table([@timestamp, cid, aid, Customer, #event_simpleName, ImageFileName, CommandLine, TargetFileName, FileName, MD5HashData, SHA256HashData, CommandHistory], limit=1000)
 ```
+
+Multiple login failures followed by a success.
+
+```
+// Filter on Authentication Events
+#event_simpleName=/^(UserLogon|UserLogonFailed2)$/
+//add in variables to filter
+| wildcard(field=aip, pattern=?AgentIP, ignoreCase=true)
+| wildcard(field=aid, pattern=?aid, ignoreCase=true)
+| wildcard(field=UserName, pattern=?UserName, ignoreCase=true)
+
+// Add in Computer Name to results if available, and make it Searchable. 
+// | $crowdstrike/fltr-core:zComputerName()
+| wildcard(field=ComputerName, pattern=?ComputerName, ignoreCase=true)
+
+// Filter out Basic UserName that we don't want to alert on.
+| UserName!=/(\$$|^DWM-|LOCAL\sSERVICE|^UMFD-|^$|-|SYSTEM)/
+
+// Make UserNames all lowercase, because.... Windows
+| lower(UserName, as=UserName)
+
+// Make working with events easier and setting Auth status
+| case{ 
+    #event_simpleName=UserLogonFailed2 
+        | authStatus:="F"; 
+    #event_simpleName=UserLogon 
+        | authStatus:="S" }
+
+// Run a series that makes sure everything is in order and starts with a failure and ends with a success within timeframe. 
+// Change your timeframes here within maxpause and maxduration. 
+| groupBy([UserName, aip], function=series(authStatus, separator="", endmatch={authStatus=S}, maxpause=15min, maxduration=15min, memlimit=1024), limit=max)
+| authStatus=/F*S/i
+| failedLoginCount:=length("authStatus") - 1
+
+// Set your Failed Login Count Here.
+| failedLoginCount>=5
+
+// Set the "min and max duration for equal or less than above". 
+// Modify min duration to use the test function similar to max duration, if you wish to set anything via human readable vs millisecond format
+| _duration>0
+| test(_duration<duration(15min))
+
+// Format time duration into Human Readability
+| firstAuthSuccess:=@timestamp+_duration
+| formatTime(format="%c", as=firstAuthFailure)
+| formatTime(field=firstAuthSuccess, format="%c", as=firstAuthSuccess)
+| formatDuration(_duration)
+| table([UserName, aip,_duration, firstAuthFailure, firstAuthSuccess, failedLoginCount], limit=1000, sortby=failedLoginCount)
+```
