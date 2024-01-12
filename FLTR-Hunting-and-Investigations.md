@@ -894,7 +894,9 @@ Hunt for child process of "whoami" spawning underneath Java.exe process. You can
 | table([@timestamp, cid, aid, Customer, #event_simpleName, ImageFileName, CommandLine, TargetFileName, FileName, MD5HashData, SHA256HashData, CommandHistory], limit=1000)
 ```
 
-Multiple login failures followed by a success.
+# Advanced queries
+
+## Multiple login failures followed by a success
 
 ```
 // Filter on Authentication Events
@@ -925,7 +927,7 @@ Multiple login failures followed by a success.
 // Change your timeframes here within maxpause and maxduration. 
 | groupBy([UserName, aip], function=series(authStatus, separator="", endmatch={authStatus=S}, maxpause=15min, maxduration=15min, memlimit=1024), limit=max)
 | authStatus=/F*S/i
-| failedLoginCount:=length("authStatus") - 1
+| failedLoginCount:=length("authStatus")-1
 
 // Set your Failed Login Count Here.
 | failedLoginCount>=5
