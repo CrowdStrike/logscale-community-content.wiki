@@ -899,29 +899,33 @@ Hunt for child process of "whoami" spawning underneath Java.exe process. You can
 ## Multiple login failures followed by a success
 
 ```
-// Filter on Authentication Events
+// Filter on authentication events
 #event_simpleName=/^(UserLogon|UserLogonFailed2)$/
-//add in variables to filter
+
+// Add wildcard filters to reduce the scope if needed. 
 | wildcard(field=aip, pattern=?AgentIP, ignoreCase=true)
 | wildcard(field=aid, pattern=?aid, ignoreCase=true)
 | wildcard(field=UserName, pattern=?UserName, ignoreCase=true)
 
-// Add in Computer Name to results if available, and make it Searchable. 
-// | $crowdstrike/fltr-core:zComputerName()
+// Add in Computer Name to results. This is not needed in FLTR or FSR.
+//| $crowdstrike/fltr-core:zComputerName()
+
+// Add another wildcard filters to reduce the scope if needed.
 | wildcard(field=ComputerName, pattern=?ComputerName, ignoreCase=true)
 
-// Filter out Basic UserName that we don't want to alert on.
+// Filter out usernames that we don't want to alert on.
 | UserName!=/(\$$|^DWM-|LOCAL\sSERVICE|^UMFD-|^$|-|SYSTEM)/
 
-// Make UserNames all lowercase, because.... Windows
+// Make UserNames all lowercase.
 | lower(UserName, as=UserName)
 
-// Make working with events easier and setting Auth status
-| case{ 
+// Make working with events easier and setting auth status
+| case { 
     #event_simpleName=UserLogonFailed2 
-        | authStatus:="F"; 
+      | authStatus:="F" ; 
     #event_simpleName=UserLogon 
-        | authStatus:="S" }
+      | authStatus:="S" ;
+  }
 
 // Run a series that makes sure everything is in order and starts with a failure and ends with a success within timeframe. 
 // Change your timeframes here within maxpause and maxduration. 
@@ -929,18 +933,18 @@ Hunt for child process of "whoami" spawning underneath Java.exe process. You can
 | authStatus=/F*S/i
 | failedLoginCount:=length("authStatus")-1
 
-// Set your Failed Login Count Here.
+// Set your failed login count threshold here. 
 | failedLoginCount>=5
 
-// Set the "min and max duration for equal or less than above". 
-// Modify min duration to use the test function similar to max duration, if you wish to set anything via human readable vs millisecond format
+// Set the min and max duration for equal or less than above. 
+// Modify min duration to use the test function similar to max duration if you wish to set anything via human readable vs millisecond format.
 | _duration>0
 | test(_duration<duration(15min))
 
-// Format time duration into Human Readability
+// Format time duration to make readable. 
 | firstAuthSuccess:=@timestamp+_duration
 | formatTime(format="%c", as=firstAuthFailure)
 | formatTime(field=firstAuthSuccess, format="%c", as=firstAuthSuccess)
 | formatDuration(_duration)
-| table([UserName, aip,_duration, firstAuthFailure, firstAuthSuccess, failedLoginCount], limit=1000, sortby=failedLoginCount)
+| table([UserName, aip, _duration, firstAuthFailure, firstAuthSuccess, failedLoginCount], limit=1000, sortby=failedLoginCount)
 ```
