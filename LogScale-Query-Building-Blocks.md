@@ -624,7 +624,7 @@ Select "Bar Chart" for the visualization and "Stacked" for the "Type".
 
 # Examples
 
-## Identify log sources that have stopped sending. 
+## Identify log sources that have stopped sending
 
 If you set your time interval to 24 hours, this will provide a list of log types we saw at least once in the last 24 hours but not in the last 5 minutes. The field `#type` can be any field that you want to monitor such as host.
 
