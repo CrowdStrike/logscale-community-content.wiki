@@ -626,6 +626,36 @@ Select "Bar Chart" for the visualization and "Stacked" for the "Type".
 
 ## Identify log sources that have stopped sending
 
+### Example #1 - Repo-based example
+
+Set the time window for this search to 30 days (the search will find the oldest available event, and then format timing message based on timeframe of when that last event seen)
+
+```
+// Recommend setting the time window for this search to 30 days 
+
+// selectLast() will keep the field value of the most recent event with that field. 
+| selectLast([@ingesttimestamp]) 
+| lasteventseentime := @ingesttimestamp
+
+// Get current time
+| currenttime := now() 
+
+// Compare current time with last time an event seen
+| timediff := (currenttime - lasteventseentime) 
+| timeinmins := timediff/60000 | timeinmins := format(format="%d", field=timeinmins)
+| timeinhours := timediff/3600000 | timeinhours := format(format="%d", field=timeinhours)
+| timeindays := timediff/86400000 | timeindays := format(format="%d", field=timeindays) 
+
+// Case logic to vary output based on how much time has passed
+| case { 
+	 timeinmins > 30 | timeinmins < 61 | format("No new data in the last %s minutes", field=["timeinminutes"], as=Alert.Name) ;
+	 timeinmins > 60 | timeinhours < 24 | format("No new data in the last %s hours", field=["timeinhours"], as=Alert.Name) ;
+	 timeinhours > 24 | format("No new data in the last %s days", field=["timeindays"], as=Alert.Name) ;
+  }
+```
+
+### Example #2 - Focusing on a filed (like `#type`) to monitor (could also be host, etc.)
+
 If you set your time interval to 24 hours, this will provide a list of log types we saw at least once in the last 24 hours but not in the last 5 minutes. The field `#type` can be any field that you want to monitor such as host.
 
 ```
@@ -636,7 +666,7 @@ If you set your time interval to 24 hours, this will provide a list of log types
 | delta > 5
 ```
 
-Another version to calculate how many minutes since we saw the last event. 
+### Example #3 - Another version to calculate how many minutes since we saw the last event. 
 
 ```
 | delta := now() 
@@ -644,6 +674,7 @@ Another version to calculate how many minutes since we saw the last event.
 | delta > 5 // More than 5 minutes ago
 | delta := format(format="%.1f", field=delta) // round to 1 decimal
 ```
+ 
 
 ## Multiple login failures followed by a success
 
