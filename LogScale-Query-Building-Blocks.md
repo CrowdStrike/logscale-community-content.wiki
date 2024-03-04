@@ -654,7 +654,7 @@ Set the time window for this search to 30 days (the search will find the oldest 
   }
 ```
 
-### Example #2 - Focusing on a filed (like `#type`) to monitor (could also be host, etc.)
+### Example #2 - Focusing on a field (like `#type`) to monitor (could also be host, etc.)
 
 If you set your time interval to 24 hours, this will provide a list of log types we saw at least once in the last 24 hours but not in the last 5 minutes. The field `#type` can be any field that you want to monitor such as host.
 
