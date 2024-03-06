@@ -120,6 +120,14 @@ timechart(function=[avg(ConfigStateHash, as=avgConfigStateHash), avg(ConnectTime
 
 This creates two averages, `avgConfigStateHash` and `avgConnectTime`, and then passes them into the `timechart()` function.
 
+## Calculate rare occurrences
+```
+#event_simpleName=ProcessRollup2
+| groupBy([ParentBaseFileName], function=count(as=count), limit=max) 
+| [sum(count, as=total), sort(field=count, order=ascending, limit=10)] 
+| percent := 100 * (count / total)
+```
+
 ## Create a case-insensitive user input
 
 ### `wildcard()` function
