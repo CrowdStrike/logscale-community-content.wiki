@@ -736,3 +736,51 @@ If you set your time interval to 24 hours, this will provide a list of log types
 | formatDuration(_duration)
 | table([UserName, aip, _duration, firstAuthFailure, firstAuthSuccess, failedLoginCount], limit=1000, sortby=failedLoginCount)
 ```
+### Example #4 - Ability to Filter and Group on the last 3 Complete Months (Ignoring current month data)
+
+Set the time window for this search to 123 days (the search allots for running on the 31st of the current month, and during the extended 3 month ranges including Jan31 and Aug31)
+
+```
+// --------------------------------------------
+// NOTICE: 
+// For this function to work properly, you must search for an ADDITIONAL 33days in your query. 
+// The additional time is to account for running at any given day within a month, including Jan31 and Aug31.
+
+// Place this function AFTER your primary filter, but before your final groupings.
+// You may have to rename Month with a line of `Month := time:month(Month)` after any final sorting. 
+// See bottom of function for an example.
+// --------------------------------------------
+
+// Get the current month time
+| currentMonth := now()
+//Format so it is exactly 00:00:00 at start of month
+| currentMonth := formatTime("%Y-%m-01 00:00:00", field=currentMonth)
+// Grab the start of the month of the actual event 
+| Month := formatTime("%Y-%m-01 00:00:00", field=@timestamp)
+// Re-parse the new fields so LogScale knows they are timestamps and not text
+| parseTimestamp(field=currentMonth,format="yyyy-MM-dd HH:mm:ss",timezone="Z",as="currentMonth")
+| parseTimestamp(field=Month,format="yyyy-MM-dd HH:mm:ss",timezone="Z",as="Month")
+// Discard the current month and keep only the previous X months
+| diff := currentMonth - Month
+| test(currentMonth != Month)
+
+// You can change this value to be your requested timeframe + 1 
+| test(diff < duration(4mon))
+
+// --------------------------------------------
+// You can use this section if you need to adjust timeframes within the month.
+// The example below would show you the trend of the first 15 days of each month.
+// The first line grabs the timeframe between the timestamp and the first of the month.
+// The second line measures the timeframe difference and ensures it is less than 16days (from 00:00:00 of the month).
+// This allows the inclusion of up to 25:59:59.999 for the 15th.
+// --------------------------------------------
+// | MonthDayDiff := @timestamp - Month
+// | test(MonthDayDiff < duration(16d))
+// --------------------------------------------
+//
+// Sample example of how to group and rename so prettifies Month Name in visuals
+//
+// |groupBy([Month,SeverityName],function=count(SeverityName))
+// |sort( [Month,SeverityName],order=asc)
+// |Month := time:monthName(field=Month)
+```
