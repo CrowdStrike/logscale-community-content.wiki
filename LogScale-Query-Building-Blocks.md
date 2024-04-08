@@ -699,7 +699,7 @@ If you set your time interval to 24 hours, this will provide a list of log types
 //| $crowdstrike/fltr-core:zComputerName()
 
 // Add another wildcard filters to reduce the scope if needed.
-| wildcard(field=ComputerName, pattern=?ComputerName, ignoreCase=true)
+//| wildcard(field=ComputerName, pattern=?ComputerName, ignoreCase=true)
 
 // Filter out usernames that we don't want to alert on.
 | UserName!=/(\$$|^DWM-|LOCAL\sSERVICE|^UMFD-|^$|-|SYSTEM)/
