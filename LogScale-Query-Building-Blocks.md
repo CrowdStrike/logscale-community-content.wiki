@@ -684,7 +684,7 @@ If you set your time interval to 24 hours, this will provide a list of log types
 ```
  
 
-## Multiple login failures followed by a success
+### Example #4 -  Multiple login failures followed by a success
 
 ```
 // Filter on authentication events
@@ -736,7 +736,7 @@ If you set your time interval to 24 hours, this will provide a list of log types
 | formatDuration(_duration)
 | table([UserName, aip, _duration, firstAuthFailure, firstAuthSuccess, failedLoginCount], limit=1000, sortby=failedLoginCount)
 ```
-### Example #4 - Ability to Filter and Group on the last 3 Complete Months (Ignoring current month data)
+### Example #5 - Ability to Filter and Group on the last 3 Complete Months (Ignoring current month data)
 
 Set the time window for this search to 123 days (the search allots for running on the 31st of the current month, and during the extended 3 month ranges including Jan31 and Aug31)
 
