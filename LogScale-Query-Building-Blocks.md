@@ -784,3 +784,24 @@ Set the time window for this search to 123 days (the search allots for running o
 // |sort( [Month,SeverityName],order=asc)
 // |Month := time:monthName(field=Month)
 ```
+
+## Identify users that have logged into multiple hosts in a 10 minute window
+```
+#event_simpleName=UserLogon
+// Filter out Basic UserName that we don't want to alert on.
+| UserName!=/(\$$|^DWM-|LOCAL\sSERVICE|^UMFD-|^$|-)/
+
+// Find the 10min sessions by user and collect the IP addresses
+| groupBy(UserName, function=[series([aip], separator="\n", maxpause=10min, maxduration=10min, memlimit=1024)], limit=max)
+
+// Filter out single events.
+| _duration > 0
+| "LastAuth" := @timestamp + _duration
+| formatTime(format="%c", as="FirstAuth")
+| formatTime(field="LastAuth", format="%c", as="LastAuth")
+
+// Make duration human readable
+| formatDuration("_duration")
+| splitstring(aip, by="\n", as=aip_split)
+| groupby([UserName, FirstAuth, LastAuth, _duration], function=[ {split("aip_split") | collect("aip_split") }], limit=max)
+| aip_split=/\n/
