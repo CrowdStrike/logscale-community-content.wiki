@@ -1,4 +1,4 @@
-The Event Forwarding Playground is a self-contained docker environment made available for the purposes of learning how to setup Event Forwarding in LogScale, analysing and testing the format of formatted events in the Kafka Topic and an environment to test Kafka Subscribers to collect the events from the topic.
+The Event Forwarding Playground is a self-contained docker environment made available for the purposes of learning how to setup Event Forwarding in LogScale, analyzing and testing the format of formatted events in the Kafka Topic and an environment to test Kafka Subscribers to collect the events from the topic.
 
 The following 2 diagrams provide details on what the Playground is and how to use it.
 
@@ -66,7 +66,7 @@ curl http://[LOGSCALE URL]:8080/api/v1/ingest/raw \
 
 4. Create a new Event Forwarder
 
-   `My Organisation | Event Forwarder | New Event Forwarder`
+   `My Organization | Event Forwarder | New Event Forwarder`
 
    Specify the following settings:
 
