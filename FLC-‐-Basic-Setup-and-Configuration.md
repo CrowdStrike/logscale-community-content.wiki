@@ -35,8 +35,8 @@ sudo rpm -i humio-log-collector_1.7.1_linux_amd64
 
 ```
 // Example values
-API key: 5a5e2a2b13a64912bb7649283e3c3ef7
-API URL: https://69927526c953425a9098e7cd203675e6.ingest.us-1.crowdstrike.com/services/collector
+API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
 ```
 
 ## Configure FLC
@@ -49,8 +49,8 @@ API URL: https://69927526c953425a9098e7cd203675e6.ingest.us-1.crowdstrike.com/se
 You end up with something like this:
 
 ```
-token: 5a5e2a2b13a64912bb7649283e3c3ef7
-url: https://69927526c953425a9098e7cd203675e6.ingest.us-1.crowdstrike.com
+token: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+url: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com
 ```
 
 Save the file as `config.yaml` and copy it over to the host running FLC. You can overwrite the exiting file. 
