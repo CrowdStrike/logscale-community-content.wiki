@@ -10,8 +10,9 @@ Welcome to the CrowdStrike Query Language community wiki!
 - [FLTR Setup and Configuration](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Setup-and-Configuration): this walks you through the initial setup and configuration of Falcon Long Term Repository, aka FLTR. 
 - [Falcon Hunting and Investigations](https://github.com/CrowdStrike/logscale-community-content/wiki/FLTR-Hunting-and-Investigations): ever wondered how to hunt through Falcon data using CQL? Start here. 
 
-## Parsing data
+## Ingesting and parsing data
 
+- [FLC ‐ Basic Setup and Configuration](https://github.com/CrowdStrike/logscale-community-content/wiki/FLC-%E2%80%90-Basic-Setup-and-Configuration): this walks you through a quick and easy setup of Falcon LogScale Collector. 
 - [CrowdStrike Parsing Standard](https://library.humio.com/logscale-parsing-standard/pasta.html): this document describes the CrowdStrike Parsing Standard, aka CPS. This is the format used for parsers in Next-Gen SIEM. 
 
 ## Everything else
