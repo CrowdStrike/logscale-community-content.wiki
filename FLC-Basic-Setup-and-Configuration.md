@@ -57,10 +57,14 @@ Save the file as `config.yaml` and copy it over to the host running FLC. You can
 
 ```
 // Windows
-C:\Program Files (x86)\CrowdStrike\Humio Log Collector\
+// Open explorer in this directory: 
+// C:\Program Files (x86)\CrowdStrike\Humio Log Collector\
+// Rename the existing config.yaml file to config.yaml.bak
+// Copy the previous config.yaml file to the C:\Program Files (x86)\CrowdStrike\Humio Log Collector\ directory.  
  
 // Linux
-sudo mv config.yaml /etc/humio-log-collector/
+sudo mv /etc/humio-log/collector/config.yaml /etc/humio-log/collector/config.yaml.bak
+sudo cp config.yaml /etc/humio-log-collector/
 ```
 
 ## Restart FLC
