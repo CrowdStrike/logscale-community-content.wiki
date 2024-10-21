@@ -91,7 +91,9 @@ You can run `humio-log-collector` in debug mode to determine why something might
 ```
 // Windows
 // Open services.msc and stop "Humio Log Collector"
-// Open cmd.exe or PowerShell and cd to C:\Program Files (x86)\CrowdStrike\Humio Log Collector\
+// Open cmd.exe or PowerShell as administrator
+// cd to C:\Program Files (x86)\CrowdStrike\Humio Log Collector\
+// Run the following command:
 // humio-log-collector.exe --cfg config.yaml --log-level debug --log-pretty
 // Hit crtl+c stop
 // Open services.msc and start "Humio Log Collector"
