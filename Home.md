@@ -12,7 +12,7 @@ Welcome to the CrowdStrike Query Language community wiki!
 
 ## Ingesting and parsing data
 
-- [FLC ‐ Basic Setup and Configuration](https://github.com/CrowdStrike/logscale-community-content/wiki/FLC-%E2%80%90-Basic-Setup-and-Configuration): this walks you through a quick and easy setup of Falcon LogScale Collector. 
+- [FLC Basic Setup and Configuration](https://github.com/CrowdStrike/logscale-community-content/wiki/FLC-Basic-Setup-and-Configuration): this walks you through a quick and easy setup of Falcon LogScale Collector. 
 - [CrowdStrike Parsing Standard](https://library.humio.com/logscale-parsing-standard/pasta.html): this document describes the CrowdStrike Parsing Standard, aka CPS. This is the format used for parsers in Next-Gen SIEM. 
 
 ## Everything else
