@@ -34,7 +34,7 @@ sudo rpm -i humio-log-collector_1.7.1_linux_amd64
 6. Copy the API key and API URL and save it to a text file. Use the copy button in the UI. 
 
 ```
-// Example values
+// Example values from the UI
 API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
 ```
@@ -50,7 +50,6 @@ Becomes:
 `https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com`
 
 Ingest will fail if you skip this step. 
-```
 
 ## Configure Fleet Management in NG-SIEM
 
