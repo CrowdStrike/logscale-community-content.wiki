@@ -49,7 +49,7 @@ Becomes:
 
 `https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com`
 
-Ingest will fail if you skip this step. `/services/collector` must be removed from the URL when using the value in the config. 
+The `/services/collector` path **must be removed** from the end of the URL when using the value in the config. 
 
 ## Configure FLC
 
