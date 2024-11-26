@@ -39,7 +39,7 @@ API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
 ```
 
-## !IMPORTANT!
+## ! IMPORTANT !
 
 Remove `/services/collector` from the end of the URL when saving the value. For example:
 
