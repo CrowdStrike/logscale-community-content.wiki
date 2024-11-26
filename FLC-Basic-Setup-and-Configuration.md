@@ -1,6 +1,6 @@
 # Summary
 
-This is a simplified set of instructions for installing LogScale Collector, which is used to send data to Next-Gen SIEM. The resulting config will enable a syslog listener on port 1514. 
+This is a simplified set of instructions for installing Falcon LogScale Collector, which is used to send data to Next-Gen SIEM. The resulting config will enable a syslog listener on port 1514.
 
 # Instructions
 ## Download FLC
