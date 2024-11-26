@@ -29,14 +29,27 @@ sudo rpm -i humio-log-collector_1.7.1_linux_amd64
 1. In the Falcon Console: *Menu → Next-Gen SIEM → Data onboarding*
 2. Click on the tile for *HEC / HTTP Event Collector*
 3. Give the data source a name, choose JSON as the data type, give the connector a name, select the parser to use, check the box, and click Save. 
-4. Close the pop-up and reload the page.
-5. Click *Generate API key* in the upper-right corner.
-6. Copy the API key and API URL and save it to a text file. Use the copy button in the UI.
+4. Close the pop-up and reload the page. 
+5. Click *Generate API key* in the upper-right corner. 
+6. Copy the API key and API URL and save it to a text file. Use the copy button in the UI. 
 
 ```
 // Example values
 API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
+```
+
+## ! IMPORTANT !
+
+Remove `/services/collector` from the end of the URL when saving the value. For example:
+
+`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector`
+
+Becomes:
+
+`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com`
+
+Ingest will fail if you skip this step. 
 ```
 
 ## Configure Fleet Management in NG-SIEM
