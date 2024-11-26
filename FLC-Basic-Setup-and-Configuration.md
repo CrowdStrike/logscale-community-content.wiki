@@ -6,7 +6,7 @@ This is a simplified set of instructions for installing Falcon LogScale Collecto
 ## Download FLC
 
 1. In the Falcon Console: *Menu → Support and resources → Tools downloads*
-2. Search for “LogScale Collector for Platform” on the page, e.g. *LogScale Collector For Windows - X64, v1.6.6*
+2. Search for the latest “LogScale Collector for Platform” on the page, e.g. *LogScale Collector For Windows - X64, v1.7.2*. Sort by the file name to find the latest version. 
 3. Download the file and copy it to the host where it should be installed.
 
 ## Install FLC
