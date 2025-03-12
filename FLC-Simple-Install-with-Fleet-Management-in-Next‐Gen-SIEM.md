@@ -98,11 +98,11 @@ You can run the LogScale collector in debug mode to determine why something migh
 `cd C:\Program Files\LogScale Collector\`
 4. Run the following command:
 `"LogScale Collector.exe" --cfg config.yaml --log-level debug --log-pretty`
-5. Hit \<crtl\>+c  to stop when complete
+5. Hit \<crtl\>+\<c\>  to stop when complete
 6. Open services.msc and start "LogScale Collector"
  
 ### Linux
 1. `sudo systemctl stop logscale-collector`
 2. `sudo -u logscale-collector logscale-collector --cfg /etc/logscale-collector/config.yaml --log-level debug --log-pretty`
-3. Hit \<crtl\>+c  to stop when complete
+3. Hit \<crtl\>+\<c\>  to stop when complete
 4. `sudo systemctl restart logscale-collector`
