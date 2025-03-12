@@ -96,7 +96,7 @@ You can run the LogScale collector in debug mode to determine why something migh
 2. Open cmd.exe or PowerShell as administrator
 3. cd to C:\Program Files\LogScale Collector\
 4. Run the following command:
-'"LogScale Collector.exe" --cfg config.yaml --log-level debug --log-pretty'
+`"LogScale Collector.exe" --cfg config.yaml --log-level debug --log-pretty`
 5. Hit crtl+c  to stop when complete
 6. Open services.msc and start "LogScale Collector"
  
