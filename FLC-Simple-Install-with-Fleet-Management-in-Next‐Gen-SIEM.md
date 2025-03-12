@@ -57,10 +57,10 @@ The `/services/collector` path **must be removed** from the end of the URL when 
 2. Paste within a terminal (or SSH) window
 
 Notes:
-a) The install may take some time to download and install the package. Just be patient. 
-b) The user account MUST have `sudo` access on the system
-c) They system must have `curl` installed and using a `bash` shell
-d) The system must be able to access the Fleet Management API via TCP 443. 
+* The install may take some time to download and install the package. Just be patient. 
+* The user account MUST have `sudo` access on the system.
+* They system must have `curl` installed and using a `bash` shell.
+* The system must be able to access the Fleet Management API via TCP 443. 
 
 The collector should be installed once the command prompt returns. 
 There should be a debug message that ends with the following, as the last line above the command prompt
@@ -74,8 +74,9 @@ The host should appear in the *Fleet overview* tab under the *Fleet management* 
 3. Paste the command in the Powershell window.  
 
 Notes: 
-a) the powershell window MUST have administrative rights
-b) the system must be able to access the Fleet Management API via TCP 443. 
+* The install may take some time to download and install the package. Just be patient.
+* The powershell window MUST have administrative rights.
+* The system must be able to access the Fleet Management API via TCP 443. 
 
 The collector should be installed once the command prompt returns. 
 There should be a debug message that ends with the following, as the last line above the command prompt
@@ -100,7 +101,7 @@ You can run the LogScale collector in debug mode to determine why something migh
 6. Open services.msc and start "LogScale Collector"
  
 ### Linux
-1. sudo systemctl stop logscale-collector
-2. sudo -u logscale-collector logscale-collector --cfg /etc/logscale-collector/config.yaml --log-level debug --log-pretty
+1. `sudo systemctl stop logscale-collector`
+2. `sudo -u logscale-collector logscale-collector --cfg /etc/logscale-collector/config.yaml --log-level debug --log-pretty`
 3. Hit crtl+c  to stop when complete
-4. sudo systemctl restart logscale-collector
+4. `sudo systemctl restart logscale-collector`
