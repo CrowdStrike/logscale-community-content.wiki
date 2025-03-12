@@ -53,7 +53,7 @@ The `/services/collector` path **must be removed** from the end of the URL when 
 
 ## Configure FLC
 
-1. Download the [FLC configuration file](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/main/Config-Samples/Log-Shippers/Falcon-LogScale-Collector/NGS-FLC-SyslogOnly.yaml). That link is on GitHub so you can share it with the customer. 
+1. Download the [FLC configuration file](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/refs/heads/main/Config-Samples/Log-Shippers/Falcon-LogScale-Collector/NG-SIEM/NGS-FLC-SyslogOnly.yaml). That link is on GitHub so you can share it with the customer. 
 2. Save the file as `config.yaml` and open it in an text editor, e.g. vim or notepad. Do not use something like Microsoft Word. 
 3. At the bottom of the file, replace the `token:` value with the `API key value` from the previous steps. 
 
