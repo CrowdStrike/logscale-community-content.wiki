@@ -57,7 +57,7 @@ The `/services/collector` path **must be removed** from the end of the URL when 
 2. Click on *+ New config* near the upper-right corner.
 3. Input *Basic Syslog Collector Config* as the config name, use *Empty config*, and then click *Create new*.
 4. Delete the existing template under *Draft editor*.
-5. Open [this link](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/main/Config-Samples/Log-Shippers/Falcon-LogScale-Collector/NGS-FLC-SyslogOnly.yaml) in a new browser tab. Copy the text from the link, and paste it into the *Draft editor* section where you just deleted the text.
+5. Open [this link](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/refs/heads/main/Config-Samples/Log-Shippers/Falcon-LogScale-Collector/NG-SIEM/NGS-FLC-SyslogOnly.yaml) in a new browser tab. Copy the text from the link, and paste it into the *Draft editor* section where you just deleted the text.
 6. In the draft editor, overwrite the `token` and `url` values with the values from the HEC Collector in the previous steps.
 7. Click *Publish* and then *Publish draft* in the pop-up.
 8. Click the *Enrollment tokens* tab after the config has been published, followed by *+ New token* near the upper-right corner.
