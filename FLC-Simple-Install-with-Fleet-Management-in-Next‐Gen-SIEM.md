@@ -90,19 +90,17 @@ Syslog events sent to port 1514 on the host running FLC should be visible in Eve
 
 You can run the LogScale collector in debug mode to determine why something might not be working.
 
-```
-// Windows
-// Open services.msc and stop "LogScale Collector"
-// Open cmd.exe or PowerShell as administrator
-// cd to C:\Program Files\LogScale Collector\
-// Run the following command:
-// "LogScale Collector.exe" --cfg config.yaml --log-level debug --log-pretty
-// Hit crtl+c stop
-// Open services.msc and start "LogScale Collector"
+### Windows
+1. Open services.msc and stop "LogScale Collector"
+2. Open cmd.exe or PowerShell as administrator
+3. cd to C:\Program Files\LogScale Collector\
+4. Run the following command:
+'"LogScale Collector.exe" --cfg config.yaml --log-level debug --log-pretty'
+5. Hit crtl+c  to stop when complete
+6. Open services.msc and start "LogScale Collector"
  
-// Linux
-sudo systemctl stop logscale-collector
-sudo -u logscale-collector logscale-collector --cfg /etc/logscale-collector/config.yaml --log-level debug --log-pretty
-// Hit crtl+c stop
-sudo systemctl restart logscale-collector
-```
+### Linux
+1. sudo systemctl stop logscale-collector
+2. sudo -u logscale-collector logscale-collector --cfg /etc/logscale-collector/config.yaml --log-level debug --log-pretty
+3. Hit crtl+c  to stop when complete
+4. sudo systemctl restart logscale-collector
