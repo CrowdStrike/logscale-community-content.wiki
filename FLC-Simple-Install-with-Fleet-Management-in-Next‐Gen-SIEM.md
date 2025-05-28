@@ -73,7 +73,7 @@ The host should appear in the *Fleet overview* tab under the *Fleet management* 
 
 Syslog events sent to port 1514 on the host running FLC should be visible in Event Search in Next-Gen SIEM. The config can now be modified and published directly from NG-SIEM.
 
-One way to test is to use the logger command. Here is an example command
+One way to test is to use the logger command. Here is an example command:
 ```
 logger -n localhost -P 1514 "my test message via logger 20250601-0800 - uniquestringtosearch"
 ```
