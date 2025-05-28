@@ -1,6 +1,6 @@
 # Summary
 
-Before you start, we highly suggest you use the latest instructions for "1-line" FLC install [here] (https://github.com/CrowdStrike/logscale-community-content/wiki/FLC-Simple-Install-with-Fleet-Management-in-Next%E2%80%90Gen-SIEM)
+Before you start, we highly suggest you use the latest instructions for "1-line" FLC install [here](https://github.com/CrowdStrike/logscale-community-content/wiki/FLC-Simple-Install-with-Fleet-Management-in-Next%E2%80%90Gen-SIEM)
 
 Below is an older set of instructions for installing FLC using a binary downloaded to your server (versus curl in above linked instructions), then enrolling said FLC instance into Fleet Management. Fleet Management allows for centralized management of FLC within the Next-Gen SIEM interface. The resulting config in this example will enable a syslog listener on port 1514.
 
