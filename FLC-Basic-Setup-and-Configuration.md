@@ -39,18 +39,6 @@ API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
 ```
 
-## ! IMPORTANT !
-
-Remove `/services/collector` from the end of the URL when saving the value. For example:
-
-`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector`
-
-Becomes:
-
-`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com`
-
-The `/services/collector` path **must be removed** from the end of the URL when using the value in the config. 
-
 ## Configure FLC
 
 1. Download the [FLC configuration file](https://raw.githubusercontent.com/CrowdStrike/logscale-community-content/refs/heads/main/Config-Samples/Log-Shippers/Falcon-LogScale-Collector/NG-SIEM/NGS-FLC-SyslogOnly.yaml). That link is on GitHub so you can share it with the customer. 
