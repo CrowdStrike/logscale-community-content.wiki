@@ -7,13 +7,13 @@ This is a simplified set of instructions for installing Falcon LogScale Collecto
 ## Configure the HEC Connector
 
 1. In the Falcon Console: *Menu → Next-Gen SIEM → Data onboarding*
-  * Click on the *+ Add connection* button
-  * On the data connectors page click *Filter by Connector name*
-  * Click the HEC / HTTP Event Connector result, then *Configure* on the far right
-2. Give the *data source* a name, choose *JSON* as the *data type*, fill in a *connector name*, select the *parser* to use, toggle *host* and *user enrichment*, check the *terms and conditions checkbox*, and click *Save*
-  * Close the pop-up and reload the page.
-3. Click *Generate API key* in the upper-right
-  * Save the *API key* and *API URL* somewhere safe
+2. Click on the *+ Add connection* button
+3. On the data connectors page click *Filter by Connector name*
+4. Click the HEC / HTTP Event Connector result, then *Configure* on the far right
+5. Give the *data source* a name, choose *JSON* as the *data type*, fill in a *connector name*, select the *parser* to use, toggle *host* and *user enrichment*, check the *terms and conditions checkbox*, and click *Save*
+6. Close the pop-up and reload the page.
+7. Click *Generate API key* in the upper-right
+8. Save the *API key* and *API URL* somewhere safe
 
 ## Configure Fleet Management in NG-SIEM
 
