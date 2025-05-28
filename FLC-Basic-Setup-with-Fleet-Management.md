@@ -41,18 +41,6 @@ API key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 API URL: https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector
 ```
 
-## ! IMPORTANT !
-
-Remove `/services/collector` from the end of the URL when saving the value. For example:
-
-`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com/services/collector`
-
-Becomes:
-
-`https://XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX.ingest.YY-Z.crowdstrike.com`
-
-The `/services/collector` path **must be removed** from the end of the URL when using the value in the config. 
-
 ## Configure Fleet Management in NG-SIEM
 
 1. In the Falcon Console: *Menu → Next-Gen SIEM → Data onboarding → Fleet Management → Config overview*.
